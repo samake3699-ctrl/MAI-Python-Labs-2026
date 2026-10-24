@@ -1,0 +1,89 @@
+{
+  "workload": "Calcul Python pur déterministe, sans I/O",
+  "task_count": 16,
+  "iterations_per_task": 250000,
+  "workers": 3,
+  "repeats": 2,
+  "checksum": "de40bcdddce109fa453b9f725d2970da1a1485fdd2ef5abb8e3a206506a9a12c",
+  "results": [
+    {
+      "mode": "sequential",
+      "workers": 1,
+      "mean_wall_seconds": 1.31379799998831,
+      "median_wall_seconds": 1.31379799998831,
+      "mean_throughput": 12.499728584058573,
+      "runs": [
+        {
+          "mode": "sequential",
+          "workers": 1,
+          "wall_seconds": 1.5244333000155166,
+          "throughput_tasks_per_second": 10.495703550845512,
+          "tasks_completed": 16,
+          "checksum": "de40bcdddce109fa453b9f725d2970da1a1485fdd2ef5abb8e3a206506a9a12c"
+        },
+        {
+          "mode": "sequential",
+          "workers": 1,
+          "wall_seconds": 1.1031626999611035,
+          "throughput_tasks_per_second": 14.503753617271636,
+          "tasks_completed": 16,
+          "checksum": "de40bcdddce109fa453b9f725d2970da1a1485fdd2ef5abb8e3a206506a9a12c"
+        }
+      ],
+      "speedup_vs_sequential": 1.0
+    },
+    {
+      "mode": "threads",
+      "workers": 3,
+      "mean_wall_seconds": 1.232066750060767,
+      "median_wall_seconds": 1.232066750060767,
+      "mean_throughput": 12.986367379779628,
+      "runs": [
+        {
+          "mode": "threads",
+          "workers": 3,
+          "wall_seconds": 1.2346704000374302,
+          "throughput_tasks_per_second": 12.958924097892801,
+          "tasks_completed": 16,
+          "checksum": "de40bcdddce109fa453b9f725d2970da1a1485fdd2ef5abb8e3a206506a9a12c"
+        },
+        {
+          "mode": "threads",
+          "workers": 3,
+          "wall_seconds": 1.2294631000841036,
+          "throughput_tasks_per_second": 13.013810661666454,
+          "tasks_completed": 16,
+          "checksum": "de40bcdddce109fa453b9f725d2970da1a1485fdd2ef5abb8e3a206506a9a12c"
+        }
+      ],
+      "speedup_vs_sequential": 1.0663367061269302
+    },
+    {
+      "mode": "processes",
+      "workers": 3,
+      "mean_wall_seconds": 0.8843471499858424,
+      "median_wall_seconds": 0.8843471499858424,
+      "mean_throughput": 18.11307423756795,
+      "runs": [
+        {
+          "mode": "processes",
+          "workers": 3,
+          "wall_seconds": 0.9141936999512836,
+          "throughput_tasks_per_second": 17.50176138913736,
+          "tasks_completed": 16,
+          "checksum": "de40bcdddce109fa453b9f725d2970da1a1485fdd2ef5abb8e3a206506a9a12c"
+        },
+        {
+          "mode": "processes",
+          "workers": 3,
+          "wall_seconds": 0.8545006000204012,
+          "throughput_tasks_per_second": 18.724387085998536,
+          "tasks_completed": 16,
+          "checksum": "de40bcdddce109fa453b9f725d2970da1a1485fdd2ef5abb8e3a206506a9a12c"
+        }
+      ],
+      "speedup_vs_sequential": 1.4856134268192562
+    }
+  ],
+  "caveat": "Le démarrage des processus est inclus ; les performances dépendent du système."
+}

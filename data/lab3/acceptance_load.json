@@ -1,0 +1,81 @@
+{
+  "workload": "Attente I/O simulée, erreurs déterministes et stockage SQLite",
+  "jobs": 20,
+  "delay_seconds": 0.02,
+  "fail_every": 0,
+  "repeats": 2,
+  "queue_limit_threads": 5,
+  "results": [
+    {
+      "mode": "sequential",
+      "workers": 1,
+      "runs": [
+        {
+          "jobs": 20,
+          "workers": 1,
+          "queue_limit": 0,
+          "wall_seconds": 1.7765639999415725,
+          "throughput_jobs_per_second": 11.257686185613217,
+          "succeeded": 20,
+          "failed": 0,
+          "reports_saved": 20,
+          "max_active_analyzers": 1,
+          "backpressure_events": 0,
+          "sqlite_consistent": true
+        },
+        {
+          "jobs": 20,
+          "workers": 1,
+          "queue_limit": 0,
+          "wall_seconds": 1.6458018999546766,
+          "throughput_jobs_per_second": 12.152130824828173,
+          "succeeded": 20,
+          "failed": 0,
+          "reports_saved": 20,
+          "max_active_analyzers": 1,
+          "backpressure_events": 0,
+          "sqlite_consistent": true
+        }
+      ],
+      "wall_mean_seconds": 1.7111829499481246,
+      "wall_median_seconds": 1.7111829499481246,
+      "throughput_mean_jobs_per_second": 11.704908505220695
+    },
+    {
+      "mode": "threads",
+      "workers": 3,
+      "runs": [
+        {
+          "jobs": 20,
+          "workers": 3,
+          "queue_limit": 5,
+          "wall_seconds": 1.9136428000638261,
+          "throughput_jobs_per_second": 10.451271260933826,
+          "succeeded": 20,
+          "failed": 0,
+          "reports_saved": 20,
+          "max_active_analyzers": 2,
+          "backpressure_events": 0,
+          "sqlite_consistent": true
+        },
+        {
+          "jobs": 20,
+          "workers": 3,
+          "queue_limit": 5,
+          "wall_seconds": 1.3123682999284938,
+          "throughput_jobs_per_second": 15.239624426382234,
+          "succeeded": 20,
+          "failed": 0,
+          "reports_saved": 20,
+          "max_active_analyzers": 2,
+          "backpressure_events": 0,
+          "sqlite_consistent": true
+        }
+      ],
+      "wall_mean_seconds": 1.61300554999616,
+      "wall_median_seconds": 1.61300554999616,
+      "throughput_mean_jobs_per_second": 12.845447843658029
+    }
+  ],
+  "note": "Ce test ne mesure pas les calculs CPU ni le débit réseau réel."
+}

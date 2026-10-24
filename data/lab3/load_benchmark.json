@@ -1,0 +1,107 @@
+{
+  "workload": "Attente I/O simulée, erreurs déterministes et stockage SQLite",
+  "jobs": 30,
+  "delay_seconds": 0.05,
+  "fail_every": 10,
+  "repeats": 3,
+  "queue_limit_threads": 5,
+  "results": [
+    {
+      "mode": "sequential",
+      "workers": 1,
+      "runs": [
+        {
+          "jobs": 30,
+          "workers": 1,
+          "queue_limit": 0,
+          "wall_seconds": 3.646054400014691,
+          "throughput_jobs_per_second": 8.228072515834958,
+          "succeeded": 27,
+          "failed": 3,
+          "reports_saved": 27,
+          "max_active_analyzers": 1,
+          "backpressure_events": 0,
+          "sqlite_consistent": true
+        },
+        {
+          "jobs": 30,
+          "workers": 1,
+          "queue_limit": 0,
+          "wall_seconds": 3.4345141999656335,
+          "throughput_jobs_per_second": 8.734859794814703,
+          "succeeded": 27,
+          "failed": 3,
+          "reports_saved": 27,
+          "max_active_analyzers": 1,
+          "backpressure_events": 0,
+          "sqlite_consistent": true
+        },
+        {
+          "jobs": 30,
+          "workers": 1,
+          "queue_limit": 0,
+          "wall_seconds": 3.1821145999711007,
+          "throughput_jobs_per_second": 9.42769314476369,
+          "succeeded": 27,
+          "failed": 3,
+          "reports_saved": 27,
+          "max_active_analyzers": 1,
+          "backpressure_events": 0,
+          "sqlite_consistent": true
+        }
+      ],
+      "wall_mean_seconds": 3.4208943999838084,
+      "wall_median_seconds": 3.4345141999656335,
+      "throughput_mean_jobs_per_second": 8.79687515180445
+    },
+    {
+      "mode": "threads",
+      "workers": 3,
+      "runs": [
+        {
+          "jobs": 30,
+          "workers": 3,
+          "queue_limit": 5,
+          "wall_seconds": 2.1622559999814257,
+          "throughput_jobs_per_second": 13.874397851252445,
+          "succeeded": 27,
+          "failed": 3,
+          "reports_saved": 27,
+          "max_active_analyzers": 3,
+          "backpressure_events": 0,
+          "sqlite_consistent": true
+        },
+        {
+          "jobs": 30,
+          "workers": 3,
+          "queue_limit": 5,
+          "wall_seconds": 2.2542005999712273,
+          "throughput_jobs_per_second": 13.308487274993592,
+          "succeeded": 27,
+          "failed": 3,
+          "reports_saved": 27,
+          "max_active_analyzers": 3,
+          "backpressure_events": 0,
+          "sqlite_consistent": true
+        },
+        {
+          "jobs": 30,
+          "workers": 3,
+          "queue_limit": 5,
+          "wall_seconds": 2.022698299959302,
+          "throughput_jobs_per_second": 14.831673117342127,
+          "succeeded": 27,
+          "failed": 3,
+          "reports_saved": 27,
+          "max_active_analyzers": 3,
+          "backpressure_events": 0,
+          "sqlite_consistent": true
+        }
+      ],
+      "wall_mean_seconds": 2.1463849666373185,
+      "wall_median_seconds": 2.1622559999814257,
+      "throughput_mean_jobs_per_second": 14.00485274786272
+    }
+  ],
+  "note": "Ce test ne mesure pas les calculs CPU ni le débit réseau réel."
+}
