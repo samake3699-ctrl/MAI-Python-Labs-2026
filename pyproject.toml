@@ -5,8 +5,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "school-submission-lab"
-version = "0.1.0"
-description = "Student submission intake and validation system"
+version = "1.0.0"
+description = "Student submission analysis and teacher decision system"
 requires-python = ">=3.10"
 
 [tool.setuptools.packages.find]
@@ -14,5 +14,10 @@ where = ["."]
 include = ["src", "src.*"]
 namespaces = true
 
+[tool.setuptools.package-data]
+"src.school" = ["examples/*.json"]
+
 [project.scripts]
 school-import = "src.school.cli:main"
+school-lab4 = "src.school.lab4_cli:main"
+school-db = "src.school.sqlite_backup:main"

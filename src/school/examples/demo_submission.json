@@ -1,0 +1,17 @@
+
+{
+  "schema_version": 1,
+  "submission_id": "sub-final-001",
+  "student_id": "student-demo",
+  "assignment_id": "assignment-python-001",
+  "submitted_at": "2026-10-20T12:00:00+00:00",
+  "text": "Python laboratory demonstration",
+  "code": "print('Hello, MAI!')",
+  "template_id": null,
+  "ai_declaration": {
+    "used": false,
+    "verified_by_student": true,
+    "tool": null,
+    "purpose": null
+  }
+}

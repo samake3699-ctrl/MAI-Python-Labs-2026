@@ -1,0 +1,156 @@
+
+"""Lab 4 : tests des deux fenêtres d'interruption."""
+
+import tempfile
+import unittest
+
+from pathlib import Path
+
+from src.school.jobs import AnalysisJob, JobStatus
+from src.school.sqlite_jobs import SQLiteJobRepository
+from src.school.sqlite_reports import SQLiteReportRepository
+from src.school.recovery import recover_interrupted_jobs
+
+
+class SimulatedCrash(RuntimeError):
+    """Interruption provoquée pour un test."""
+    pass
+
+
+class TestCrashWindows(unittest.TestCase):
+
+    def create_running_job(self, database):
+        jobs = SQLiteJobRepository(database)
+        reports = SQLiteReportRepository(database)
+
+        job = AnalysisJob(
+            job_id="crash-job-001",
+            submission_id="crash-sub-001",
+            submission_hash="crash-hash",
+            analyzer_id="demo",
+            config_hash="config-v1",
+        )
+
+        jobs.add(job)
+
+        job.transition(JobStatus.RUNNING)
+        jobs.update_status(job)
+
+        return jobs, reports, job
+
+    def test_crash_before_report_save(self):
+        """Crash après calcul, avant sauvegarde."""
+
+        with tempfile.TemporaryDirectory() as folder:
+            database = Path(folder) / "crash1.sqlite3"
+
+            jobs, reports, job = self.create_running_job(
+                database
+            )
+
+            def interrupted_operation():
+                result = {"score": 0.80}
+
+                # Le calcul est terminé.
+                # Le rapport n'a pas encore été sauvegardé.
+                raise SimulatedCrash(
+                    "Crash before report save"
+                )
+
+            with self.assertRaises(SimulatedCrash):
+                interrupted_operation()
+
+            self.assertEqual(
+                jobs.get(job.job_id).status,
+                JobStatus.RUNNING,
+            )
+
+            self.assertIsNone(
+                reports.get(job.job_id)
+            )
+
+            recovery = recover_interrupted_jobs(database)
+
+            self.assertEqual(
+                recovery["running_recovered"], 1
+            )
+
+            self.assertEqual(
+                jobs.get(job.job_id).status,
+                JobStatus.FAILED,
+            )
+
+            self.assertIsNone(
+                reports.get(job.job_id)
+            )
+
+    def test_crash_after_save_before_confirmation(self):
+        """Crash après commit, avant confirmation."""
+
+        with tempfile.TemporaryDirectory() as folder:
+            database = Path(folder) / "crash2.sqlite3"
+
+            jobs, reports, job = self.create_running_job(
+                database
+            )
+
+            result = {"score": 0.90}
+
+            def interrupted_operation():
+                # Sauvegarde atomique du rapport
+                # et du statut succeeded.
+                reports.complete_success(
+                    job.job_id,
+                    result,
+                )
+
+                # Le rapport est enregistré,
+                # mais l'appelant n'a pas reçu
+                # de confirmation.
+                raise SimulatedCrash(
+                    "Crash after commit"
+                )
+
+            with self.assertRaises(SimulatedCrash):
+                interrupted_operation()
+
+            self.assertEqual(
+                reports.count(), 1
+            )
+
+            self.assertEqual(
+                jobs.get(job.job_id).status,
+                JobStatus.SUCCEEDED,
+            )
+
+            # Simuler le redémarrage.
+            recovery = recover_interrupted_jobs(database)
+
+            self.assertEqual(
+                recovery["running_recovered"], 0
+            )
+
+            self.assertEqual(
+                reports.count(), 1
+            )
+
+            self.assertEqual(
+                reports.get(job.job_id)["result"]["score"],
+                0.90,
+            )
+
+            # Une seconde sauvegarde ne doit pas
+            # créer un autre rapport final.
+            with self.assertRaises(ValueError):
+                reports.complete_success(
+                    job.job_id,
+                    result,
+                )
+
+            self.assertEqual(
+                reports.count(), 1
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
