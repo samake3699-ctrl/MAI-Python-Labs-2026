@@ -1,0 +1,21 @@
+# ПРИМЕР параметров для оператора. CLI пока НЕ читает этот файл автоматически.
+# Те же параметры задаются флагами CLI, как показано в README.md.
+
+[storage]
+database_path = "data/lab4/example.sqlite3"
+backup_path = "data/lab4/backup/example.sqlite3"
+diagnostics_output = "data/lab4/diagnostics"
+
+[retry]
+max_attempts = 3
+base_delay_seconds = 0.2
+max_delay_seconds = 2.0
+jitter_ratio = 0.2
+
+[execution]
+concurrency_limit = 1
+queue_limit = 3
+
+[security]
+# Ниже иллюстративное правило; оно НЕ обеспечивает аутентификацию.
+student_code_execution_enabled = false
