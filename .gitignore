@@ -26,3 +26,6 @@ Thumbs.db
 Lab1_Python_Core.zip
 data/lab2/*.prof
 data/lab2/profile_run_*.json
+data/lab3/*.sqlite3
+data/lab4/
+*.zip

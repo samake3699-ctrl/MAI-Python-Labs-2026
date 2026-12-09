@@ -10,6 +10,8 @@ from collections import Counter
 from contextlib import closing
 from pathlib import Path
 
+from .failures import AnalysisFailure
+
 
 JOB_STATUSES = (
     "queued",
@@ -38,6 +40,24 @@ def safe_error_code(value: str | None) -> str | None:
         return value
 
     return "REDACTED_ERROR_CODE"
+
+
+
+def safe_job_error(error: BaseException) -> str:
+    """Code stable sans texte libre d'exception ni secret utilisateur.
+
+    La cause originale reste disponible dans l'exception transmise au
+    programme appelant; elle n'est pas persistee dans jobs.error.
+    """
+    if isinstance(error, AnalysisFailure):
+        return safe_error_code(error.error_code) or "ANALYSIS_FAILED"
+    if isinstance(error, TimeoutError):
+        return "TIMEOUT"
+    if isinstance(error, sqlite3.Error):
+        return "DATABASE_UNAVAILABLE"
+    if isinstance(error, (ValueError, TypeError)):
+        return "ANALYSIS_INPUT_ERROR"
+    return "ANALYSIS_FAILED"
 
 
 def collect_diagnostics(

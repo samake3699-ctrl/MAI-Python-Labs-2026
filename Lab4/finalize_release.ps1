@@ -1,4 +1,4 @@
-# Lab 4 - validation finale, Windows PowerShell.
+﻿# Lab 4 - validation finale, Windows PowerShell.
 # Executer depuis la racine Lab1, sur la branche lab-4.
 # Ce script ne fait pas de commit, push ni tag automatiquement.
 
@@ -35,14 +35,14 @@ if ($LASTEXITCODE -ne 0) {
 }
 Get-Content '.\Lab4\test_results.txt' -Tail 5
 
-Write-Host '[3/5] Construction wheel 1.0.1...'
+Write-Host '[3/5] Construction wheel 1.0.2...'
 python -m build --wheel *> '.\Lab4\build_results.txt'
 if ($LASTEXITCODE -ne 0) {
     Get-Content '.\Lab4\build_results.txt' -Tail 40
     throw 'Construction echouee. Aucun tag a creer.'
 }
-$wheelPath = (Resolve-Path '.\dist\school_submission_lab-1.0.1-py3-none-any.whl').Path
-python -c "from zipfile import ZipFile; from pathlib import Path; p=Path('dist/school_submission_lab-1.0.1-py3-none-any.whl'); names=set(ZipFile(p).namelist()); required={'src/school/keyword_plugin.py','src/school/examples/demo_submission.json','src/school/lab4_workflow.py','src/school/teacher_decisions.py'}; missing=required-names; print('Wheel content:', 'OK' if not missing else missing); assert not missing"
+$wheelPath = (Resolve-Path '.\dist\school_submission_lab-1.0.2-py3-none-any.whl').Path
+python -c "from zipfile import ZipFile; from pathlib import Path; p=Path('dist/school_submission_lab-1.0.2-py3-none-any.whl'); names=set(ZipFile(p).namelist()); required={'src/school/keyword_plugin.py','src/school/examples/demo_submission.json','src/school/lab4_workflow.py','src/school/teacher_decisions.py'}; missing=required-names; print('Wheel content:', 'OK' if not missing else missing); assert not missing"
 if ($LASTEXITCODE -ne 0) {
     throw 'Contenu du wheel incomplet. Aucun tag a creer.'
 }
@@ -87,25 +87,26 @@ $pluginLine = (Select-String -Path '.\Lab4\plugin_contract_results.txt' -Pattern
 $pythonVersion = python --version
 $checkedAt = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
 $report = @"
-# Validation finale locale - Lab 4
+# Итоговая локальная проверка — лабораторная работа № 4
 
-- Date locale: $checkedAt
-- Branche: lab-4
-- Version: 1.0.1
-- Python: $pythonVersion
-- Contrat nouveau plugin: $pluginLine / OK
-- Suite globale: $testsLine / OK
-- Wheel: school_submission_lab-1.0.1-py3-none-any.whl
-- SHA-256 wheel: $hash
-- Installation independante: OK (nouveau venv hors du projet)
-- Import depuis site-packages: OK
-- Exemple embarque et nouveau plugin: OK
-- Scenario complet: status=succeeded, report_saved=true, teacher_decisions=1
-- Reproduction par un AUTRE etudiant/professeur: A REALISER, pas encore attestee.
-- Limites: voir KNOWN_LIMITATIONS.md. Prototype pedagogique, pas production.
+- Дата проверки: $checkedAt
+- Ветка Git: lab-4
+- Версия пакета: 1.0.2
+- Версия Python: $pythonVersion
+- Контрактные тесты нового анализатора: $pluginLine / OK
+- Общий набор тестов: $testsLine / OK
+- Файл wheel: school_submission_lab-1.0.2-py3-none-any.whl
+- Контрольная сумма SHA-256: $hash
+- Установка в независимое виртуальное окружение: OK
+- Импорт модулей из site-packages: OK
+- Демонстрационные данные и новый анализатор: OK
+- Полный сценарий: status=succeeded, report_saved=true, teacher_decisions=1
+- Независимая проверка другим студентом или преподавателем: ещё не выполнена.
+- Ограничения: см. KNOWN_LIMITATIONS.md.
+- Назначение: учебный прототип Python Core, не промышленная система.
 "@
 $report | Set-Content '.\Lab4\FINAL_VALIDATION.md' -Encoding UTF8
 Write-Host 'Rapport genere: Lab4/FINAL_VALIDATION.md'
 Write-Host 'Verifier les fichiers locaux avant de faire commit et tag:'
 git status --short
-Write-Host 'VALIDATION_LOCALE_OK - vous pouvez preparer le commit, puis le tag release-1.0.1 (sans toucher release-1.0).'
+Write-Host 'VALIDATION_LOCALE_OK - vous pouvez preparer le commit, puis le tag release-1.0.2 (sans toucher release-1.0).'

@@ -30,7 +30,7 @@ from .failures import AnalysisFailure
 from .retry_policy import RetryPolicy
 from .retry_runner import execute_with_retry
 from .sqlite_attempts import SQLiteAttemptRepository
-from .diagnostics import safe_error_code
+from .diagnostics import safe_error_code, safe_job_error
 
 
 class PersistentAnalysisService:
@@ -185,7 +185,7 @@ class PersistentAnalysisService:
                     finished_at=datetime.now(
                         timezone.utc
                     ),
-                    error=str(exc),
+                    error=safe_job_error(exc),
                 )
 
                 self.jobs.update_status(failed)

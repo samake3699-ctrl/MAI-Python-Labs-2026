@@ -2,7 +2,8 @@
 """Exécuteur borné pour les analyses du TP3."""
 
 from concurrent.futures import Future, ThreadPoolExecutor
-from threading import BoundedSemaphore, Lock
+import math
+from threading import BoundedSemaphore, Event, Lock, Timer
 from typing import Callable, TypeVar
 
 from .jobs import AnalysisJob, JobStatus
@@ -13,6 +14,10 @@ T = TypeVar("T")
 
 class QueueFullError(RuntimeError):
     """Aucune place disponible pour une nouvelle analyse."""
+
+
+class AnalysisTimedOut(TimeoutError):
+    """Le délai d'exécution de l'analyse a été dépassé."""
 
 
 class BoundedJobExecutor:
@@ -59,6 +64,13 @@ class BoundedJobExecutor:
 
         try:
             result = analyzer()
+
+        except AnalysisTimedOut as exc:
+            job.transition(
+                JobStatus.TIMED_OUT,
+                error="ANALYSIS_TIMED_OUT",
+            )
+            raise
 
         except AnalysisCancelled as exc:
             job.transition(
@@ -187,16 +199,57 @@ class BoundedJobExecutor:
         self,
         job: AnalysisJob,
         analyzer: Callable[[CancellationToken], T],
+        *,
+        timeout_seconds: float | None = None,
     ) -> Future[T]:
-        """Soumettre une analyse pouvant s'arrêter proprement."""
+        """Exécuter une tâche coopérative, avec deadline facultative.
+
+        Le timeout commence au démarrage effectif du worker, pas dans la file.
+        Le watchdog signale l'arrêt, mais ne tue jamais le thread Python.
+        La transition TIMED_OUT n'a lieu qu'à la sortie du worker : aucun
+        rapport de succès tardif ne peut alors remplacer ce statut.
+        """
+        if timeout_seconds is not None and (
+            isinstance(timeout_seconds, bool)
+            or not isinstance(timeout_seconds, (int, float))
+            or not math.isfinite(timeout_seconds)
+            or timeout_seconds <= 0
+        ):
+            raise ValueError("timeout_seconds doit être positif et fini")
 
         token = CancellationToken()
 
         def run() -> T:
-            token.checkpoint()
-            result = analyzer(token)
-            token.checkpoint()
-            return result
+            expired = Event()
+            watchdog: Timer | None = None
+
+            if timeout_seconds is not None:
+                def on_deadline() -> None:
+                    expired.set()
+                    token.request_stop()
+
+                # Création dans run() : l'attente en file ne consomme
+                # pas le budget d'exécution du job.
+                watchdog = Timer(timeout_seconds, on_deadline)
+                watchdog.daemon = True
+                watchdog.start()
+
+            try:
+                token.checkpoint()
+                result = analyzer(token)
+                token.checkpoint()
+                if expired.is_set():
+                    raise AnalysisTimedOut("Délai d'exécution dépassé")
+                return result
+
+            except AnalysisCancelled as exc:
+                if expired.is_set():
+                    raise AnalysisTimedOut("Délai d'exécution dépassé") from exc
+                raise
+
+            finally:
+                if watchdog is not None:
+                    watchdog.cancel()
 
         return self.submit(
             job,

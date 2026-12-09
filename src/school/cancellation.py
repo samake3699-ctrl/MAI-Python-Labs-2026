@@ -18,6 +18,10 @@ class CancellationToken:
         """Demander l'arrêt de l'analyse."""
         self._event.set()
 
+    def wait_for_stop(self, timeout: float | None = None) -> bool:
+        """Attendre un signal d'arrêt, sans boucle active."""
+        return self._event.wait(timeout)
+
     @property
     def stop_requested(self) -> bool:
         return self._event.is_set()

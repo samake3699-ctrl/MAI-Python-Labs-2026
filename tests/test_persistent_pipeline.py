@@ -74,9 +74,9 @@ class TestPersistentPipeline(unittest.TestCase):
                 saved.status,
                 JobStatus.FAILED,
             )
-            self.assertIn(
-                "Analyse impossible",
+            self.assertEqual(
                 saved.error,
+                "ANALYSIS_INPUT_ERROR",
             )
             self.assertIsNone(
                 service.reports.get("job-2")
