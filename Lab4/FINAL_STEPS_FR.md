@@ -1,4 +1,4 @@
-# Lab 4 — Finaliser la version 1.0 (Windows PowerShell)
+# Lab 4 — Finaliser la version 1.0.1 (Windows PowerShell)
 
 ## Prérequis
 
@@ -20,7 +20,7 @@ Le script réalise : quatre tests du plugin, tous les tests, construction du whe
 ## Résultat attendu
 
 - `Ran 4 tests ... OK` (nouveau plugin).
-- `Ran 293 tests ... OK` (si aucun autre test n'a changé).
+- `Voir la nouvelle valeur de tests dans FINAL_VALIDATION.md` (si aucun autre test n'a changé).
 - `Wheel content: OK`, `EXAMPLE_AND_PLUGIN_OK`.
 - `Workflow independant: succeeded, decisions=1`.
 - `VALIDATION_LOCALE_OK`.
@@ -44,8 +44,8 @@ Il ne doit pas y avoir de `.sqlite3`, `*.db`, `.env`, clé/token, `dist/`, `buil
 ```powershell
 git commit -m "Lab 4: final docs, new analyzer and release validation"
 git push origin lab-4
-git tag -a release-1.0 -m "Lab 4 Python Core release 1.0"
-git push origin refs/tags/release-1.0:refs/tags/release-1.0
+git tag -a release-1.0.1 -m "Lab 4 Python Core release 1.0"
+git push origin refs/tags/release-1.0.1:refs/tags/release-1.0.1
 ```
 
 Cette release est un **prototype pédagogique**, pas une application de production. Il reste à faire exécuter le README par un autre étudiant ou professeur et à enregistrer l'issue dans `Lab4/REPRODUCIBILITY_CHECK.md`. Ne pas prétendre que cette vérification externe est déjà faite.

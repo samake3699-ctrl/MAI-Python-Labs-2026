@@ -1,7 +1,12 @@
+<!-- FINALIZATION_101 -->
+> **Состояние релиза.** Тег `release-1.0` неизменен: 293 теста, wheel и полный учебный сценарий проверены. Изменения версии 1.0.1 добавляют специальный анализатор декларации ИИ для ЛР 1, типизированный декоратор и проверки журналов. Нельзя приписывать тегу `release-1.0` более поздние изменения. Перед новым тегом надо повторно запустить `Lab4/finalize_release.ps1`.
+
+---
+
 # Лабораторная работа № 4 — Надёжность интеллектуального сервиса и релиз
 
 **Траектория:** Python Core (основной уровень)\
-**Версия:** `1.0.0` (wheel `school_submission_lab-1.0.0-py3-none-any.whl`)\
+**Версия:** `1.0.1` (wheel `school_submission_lab-1.0.1-py3-none-any.whl`)\
 **Технологии:** Python 3.10+, `unittest`, SQLite, `concurrent.futures`, setuptools\
 **Состояние:** учебный прототип; не production-сервис.
 
@@ -29,14 +34,14 @@ python -m pip install build
 python -m build --wheel
 ```
 
-**Подтверждённый полный прогон до добавления финального теста нового plugin:** `Ran 289 tests in 66.486s`, `OK`, код выхода `0`. Если добавлен `tests/test_lab4_keyword_plugin_contract.py`, число тестов увеличится на четыре; его запуск необходимо записать отдельно после распаковки.
+**Проверка релиза 1.0 (историческая):** `Ran 293 tests in 38.572s`, `OK`. Для исправленной версии 1.0.1 итоговый результат фиксируется в `FINAL_VALIDATION.md` после повторного запуска скрипта.
 
 ## 4. Установка вне исходного каталога
 
-Выполнить в PowerShell из `Lab1`, при этом в `dist/` должен быть wheel `1.0.0`:
+Выполнить в PowerShell из `Lab1`, при этом в `dist/` должен быть wheel `1.0.1`:
 
 ```powershell
-$wheel = (Resolve-Path .\dist\school_submission_lab-1.0.0-py3-none-any.whl).Path
+$wheel = (Resolve-Path .\dist\school_submission_lab-1.0.1-py3-none-any.whl).Path
 $testDir = Join-Path $env:TEMP ("school-lab4-release-" + [guid]::NewGuid().ToString("N").Substring(0,8))
 python -m venv (Join-Path $testDir "venv")
 $pythonTest = Join-Path $testDir "venv\Scripts\python.exe"

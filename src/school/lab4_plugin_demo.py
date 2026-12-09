@@ -17,6 +17,8 @@ from .retry_policy import RetryPolicy
 class FailingPlugin:
     """Analyseur de démonstration qui échoue."""
 
+    analyzer_version = "1.0"
+
     def __init__(self):
         self.calls = 0
 
@@ -31,6 +33,8 @@ class FailingPlugin:
 
 class WorkingPlugin:
     """Analyseur de démonstration fonctionnel."""
+
+    analyzer_version = "1.0"
 
     def __call__(self) -> dict:
         return {

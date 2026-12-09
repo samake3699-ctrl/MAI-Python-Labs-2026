@@ -35,14 +35,14 @@ if ($LASTEXITCODE -ne 0) {
 }
 Get-Content '.\Lab4\test_results.txt' -Tail 5
 
-Write-Host '[3/5] Construction wheel 1.0.0...'
+Write-Host '[3/5] Construction wheel 1.0.1...'
 python -m build --wheel *> '.\Lab4\build_results.txt'
 if ($LASTEXITCODE -ne 0) {
     Get-Content '.\Lab4\build_results.txt' -Tail 40
     throw 'Construction echouee. Aucun tag a creer.'
 }
-$wheelPath = (Resolve-Path '.\dist\school_submission_lab-1.0.0-py3-none-any.whl').Path
-python -c "from zipfile import ZipFile; from pathlib import Path; p=Path('dist/school_submission_lab-1.0.0-py3-none-any.whl'); names=set(ZipFile(p).namelist()); required={'src/school/keyword_plugin.py','src/school/examples/demo_submission.json','src/school/lab4_workflow.py','src/school/teacher_decisions.py'}; missing=required-names; print('Wheel content:', 'OK' if not missing else missing); assert not missing"
+$wheelPath = (Resolve-Path '.\dist\school_submission_lab-1.0.1-py3-none-any.whl').Path
+python -c "from zipfile import ZipFile; from pathlib import Path; p=Path('dist/school_submission_lab-1.0.1-py3-none-any.whl'); names=set(ZipFile(p).namelist()); required={'src/school/keyword_plugin.py','src/school/examples/demo_submission.json','src/school/lab4_workflow.py','src/school/teacher_decisions.py'}; missing=required-names; print('Wheel content:', 'OK' if not missing else missing); assert not missing"
 if ($LASTEXITCODE -ne 0) {
     throw 'Contenu du wheel incomplet. Aucun tag a creer.'
 }
@@ -87,15 +87,15 @@ $pluginLine = (Select-String -Path '.\Lab4\plugin_contract_results.txt' -Pattern
 $pythonVersion = python --version
 $checkedAt = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
 $report = @"
-# Validation finale locale - ЛР № 4
+# Validation finale locale - Lab 4
 
 - Date locale: $checkedAt
 - Branche: lab-4
-- Version: 1.0.0
+- Version: 1.0.1
 - Python: $pythonVersion
 - Contrat nouveau plugin: $pluginLine / OK
 - Suite globale: $testsLine / OK
-- Wheel: school_submission_lab-1.0.0-py3-none-any.whl
+- Wheel: school_submission_lab-1.0.1-py3-none-any.whl
 - SHA-256 wheel: $hash
 - Installation independante: OK (nouveau venv hors du projet)
 - Import depuis site-packages: OK
@@ -108,4 +108,4 @@ $report | Set-Content '.\Lab4\FINAL_VALIDATION.md' -Encoding UTF8
 Write-Host 'Rapport genere: Lab4/FINAL_VALIDATION.md'
 Write-Host 'Verifier les fichiers locaux avant de faire commit et tag:'
 git status --short
-Write-Host 'VALIDATION_LOCALE_OK - vous pouvez preparer le commit, puis le tag release-1.0.'
+Write-Host 'VALIDATION_LOCALE_OK - vous pouvez preparer le commit, puis le tag release-1.0.1 (sans toucher release-1.0).'

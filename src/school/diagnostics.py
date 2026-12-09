@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import json
-import re
 import sqlite3
 
 from collections import Counter
@@ -28,10 +27,14 @@ def safe_error_code(value: str | None) -> str | None:
     if value is None:
         return None
 
-    if re.fullmatch(
-        r"[A-Za-z][A-Za-z0-9_.-]{0,63}",
-        value,
-    ):
+    # N'autoriser que des codes symboliques connus, jamais du texte libre.
+    # Une expression reguliere seule pourrait laisser passer un token secret.
+    allowed = {
+        "DB_BUSY", "SQLITE_BUSY", "DATABASE_UNAVAILABLE",
+        "INVALID_SCHEMA", "PLUGIN_INVALID_DATA",
+        "PROCESS_INTERRUPTED", "TIMEOUT",
+    }
+    if value in allowed:
         return value
 
     return "REDACTED_ERROR_CODE"

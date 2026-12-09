@@ -30,6 +30,7 @@ from .failures import AnalysisFailure
 from .retry_policy import RetryPolicy
 from .retry_runner import execute_with_retry
 from .sqlite_attempts import SQLiteAttemptRepository
+from .diagnostics import safe_error_code
 
 
 class PersistentAnalysisService:
@@ -102,7 +103,12 @@ class PersistentAnalysisService:
 
                     # La version réelle sera fournie
                     # par la configuration des analyseurs.
-                    analyzer_version = "unknown"
+                    actual_version = getattr(analyzer, "analyzer_version", None)
+                    analyzer_version = (
+                        actual_version
+                        if isinstance(actual_version, str) and actual_version.strip()
+                        else "unknown"
+                    )
 
                     # Enregistrer le début de la tentative.
                     self.attempts.start(
@@ -124,7 +130,7 @@ class PersistentAnalysisService:
                         ) * 1000
 
                         if isinstance(exc, AnalysisFailure):
-                            error_code = exc.error_code
+                            error_code = safe_error_code(exc.error_code)
                         else:
                             error_code = type(exc).__name__
 

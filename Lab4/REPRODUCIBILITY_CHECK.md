@@ -15,7 +15,7 @@
 
 ```powershell
 python -m venv clean_venv
-.\clean_venv\Scripts\python.exe -m pip install .\school_submission_lab-1.0.0-py3-none-any.whl
+.\clean_venv\Scripts\python.exe -m pip install .\school_submission_lab-1.0.1-py3-none-any.whl
 .\clean_venv\Scripts\python.exe -I -m src.school.lab4_workflow
 ```
 
