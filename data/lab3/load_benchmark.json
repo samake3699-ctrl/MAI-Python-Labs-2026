@@ -1,5 +1,5 @@
 {
-  "workload": "Attente I/O simulée, erreurs déterministes et stockage SQLite",
+  "workload": "Имитация ожидания ввода-вывода, детерминированных ошибок и хранения в SQLite",
   "jobs": 30,
   "delay_seconds": 0.05,
   "fail_every": 10,
@@ -103,5 +103,5 @@
       "throughput_mean_jobs_per_second": 14.00485274786272
     }
   ],
-  "note": "Ce test ne mesure pas les calculs CPU ni le débit réseau réel."
+  "note": "Этот тест не измеряет вычислительную нагрузку CPU или реальную пропускную способность сети."
 }

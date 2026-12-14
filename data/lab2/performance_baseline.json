@@ -1,6 +1,6 @@
 {
   "experiment": "streaming + validation + Token/AST vs fixed reference",
-  "note": "N comparaisons contre une référence fixe, pas toutes les paires possibles",
+  "note": "N сравнений с фиксированным эталоном, а не со всеми возможными парами",
   "seed": 42,
   "repeats": 3,
   "sizes": [

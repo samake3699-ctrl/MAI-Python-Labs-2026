@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "corpus": "synthétique pédagogique : résultats non généralisables aux étudiants réels",
-  "task": "signaler une relation de dérivation pour revue humaine, pas prouver une fraude",
-  "threshold_rule": "maximiser F1 sur tuning ; égalité -> seuil le plus élevé",
-  "evaluation_rule": "seuil fixé avant l'évaluation ; métriques sur scores définis",
+  "corpus": "учебный синтетический корпус: результаты не обобщаются на реальные работы студентов",
+  "task": "выявлять возможную связь между решениями для проверки человеком, а не доказывать нарушение",
+  "threshold_rule": "максимизировать F1 на tuning; при равенстве выбрать наибольший порог",
+  "evaluation_rule": "порог выбран до оценки; метрики рассчитаны для определённых значений сходства",
   "n_pairs": 40,
   "n_tuning": 20,
   "n_evaluation": 20,

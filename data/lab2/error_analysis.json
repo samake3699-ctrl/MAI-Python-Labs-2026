@@ -56,7 +56,7 @@
           "value"
         ]
       },
-      "explanation": "Les deux solutions partagent un modèle autorisé. Cette ressemblance ne prouve pas un plagiat."
+      "explanation": "Оба решения используют разрешённый шаблон. Такое сходство не доказывает плагиат."
     },
     {
       "pair_id": "pair-031",
@@ -79,7 +79,7 @@
           "5"
         ]
       },
-      "explanation": "Les deux solutions partagent un modèle autorisé. Cette ressemblance ne prouve pas un plagiat."
+      "explanation": "Оба решения используют разрешённый шаблон. Такое сходство не доказывает плагиат."
     },
     {
       "pair_id": "pair-034",
@@ -102,7 +102,7 @@
           "value"
         ]
       },
-      "explanation": "Deux solutions indépendantes peuvent avoir des structures communes."
+      "explanation": "Независимые решения могут иметь общие элементы структуры."
     },
     {
       "pair_id": "pair-035",
@@ -125,7 +125,7 @@
           "("
         ]
       },
-      "explanation": "Deux solutions indépendantes peuvent avoir des structures communes."
+      "explanation": "Независимые решения могут иметь общие элементы структуры."
     }
   ],
   "case_studies": [
@@ -150,7 +150,7 @@
           "value"
         ]
       },
-      "explanation": "Les deux solutions partagent un modèle autorisé. Cette ressemblance ne prouve pas un plagiat."
+      "explanation": "Оба решения используют разрешённый шаблон. Такое сходство не доказывает плагиат."
     },
     {
       "pair_id": "pair-031",
@@ -173,7 +173,7 @@
           "5"
         ]
       },
-      "explanation": "Les deux solutions partagent un modèle autorisé. Cette ressemblance ne prouve pas un plagiat."
+      "explanation": "Оба решения используют разрешённый шаблон. Такое сходство не доказывает плагиат."
     },
     {
       "pair_id": "pair-034",
@@ -196,7 +196,7 @@
           "value"
         ]
       },
-      "explanation": "Deux solutions indépendantes peuvent avoir des structures communes."
+      "explanation": "Независимые решения могут иметь общие элементы структуры."
     },
     {
       "pair_id": "pair-035",
@@ -219,8 +219,8 @@
           "("
         ]
       },
-      "explanation": "Deux solutions indépendantes peuvent avoir des structures communes."
+      "explanation": "Независимые решения могут иметь общие элементы структуры."
     }
   ],
-  "warning": "Les seuils ont été choisis sur tuning. Seul le groupe evaluation fournit une mesure indépendante. Les alertes ne prouvent pas un plagiat."
+  "warning": "Пороги выбраны на выборке tuning. Независимая оценка выполнена только на выборке evaluation. Сигналы сходства не доказывают плагиат."
 }

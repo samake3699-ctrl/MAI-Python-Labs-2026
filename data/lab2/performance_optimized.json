@@ -1,5 +1,5 @@
 {
-  "experiment": "Même charge que la baseline, référence Token/AST pré-calculée",
+  "experiment": "Та же нагрузка, что в baseline; признаки эталона Token/AST вычислены заранее",
   "seed": 42,
   "repeats": 3,
   "sizes": [

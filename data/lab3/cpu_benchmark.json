@@ -1,5 +1,5 @@
 {
-  "workload": "Calcul Python pur déterministe, sans I/O",
+  "workload": "Детерминированные вычисления на Python без ввода-вывода",
   "task_count": 16,
   "iterations_per_task": 250000,
   "workers": 3,
@@ -85,5 +85,5 @@
       "speedup_vs_sequential": 1.4856134268192562
     }
   ],
-  "caveat": "Le démarrage des processus est inclus ; les performances dépendent du système."
+  "caveat": "Время запуска процессов включено; производительность зависит от системы."
 }

@@ -8,5 +8,5 @@
   "family_leakage_checked": true,
   "self_match_checked": true,
   "evidence_ranges_checked": true,
-  "warning": "Corpus pédagogique synthétique : ne pas inférer un plagiat."
+  "warning": "Синтетический учебный корпус: сходство не является доказательством плагиата."
 }
