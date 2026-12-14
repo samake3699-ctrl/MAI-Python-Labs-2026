@@ -1,14 +1,18 @@
-# Lab 3 - Performances séquentielles et threads
+# Лабораторная работа № 3 — Последовательное и многопоточное выполнение
 
-Charge : 30 tâches ; délai : 0.05 s ; répétitions : 3.
+**Студент:** Адама Самаке
 
-| Mode | Temps moyen (s) | Débit (jobs/s) | Erreurs |
+**Группа:** M80-103CB-26
+
+Нагрузка: 30 заданий; задержка: 0.05 с; повторения: 3.
+
+| Режим | Среднее время (с) | Производительность (заданий/с) | Ошибки |
 |---|---:|---:|---:|
-| sequential | 3.421 | 8.80 | 3 |
-| threads | 2.146 | 14.00 | 3 |
+| Последовательный (`sequential`) | 3.421 | 8.80 | 3 |
+| Потоки (`threads`) | 2.146 | 14.00 | 3 |
 
-Les deux modes utilisent la même charge synthétique.
-Les temps incluent les opérations SQLite.
-La limite de concurrence est mesurée.
-Les erreurs sont simulées de manière déterministe.
-La charge CPU sera étudiée séparément.
+В обоих режимах использовалась одинаковая синтетическая нагрузка.
+Время включает операции SQLite.
+Ограничение конкурентного выполнения проверялось измерениями.
+Ошибки моделируются детерминированно.
+Нагрузка на процессор рассматривается в отдельном эксперименте.
