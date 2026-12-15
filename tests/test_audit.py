@@ -98,7 +98,7 @@ class TestLab2Audit(unittest.TestCase):
         )
 
         with self.assertRaisesRegex(
-            ValueError, "Self-match"
+            ValueError, "Совпадение работы"
         ):
             audit_corpus(self.directory)
 

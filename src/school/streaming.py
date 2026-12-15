@@ -33,7 +33,7 @@ def iter_jsonl_results(
             data = json.loads(line)
 
         except json.JSONDecodeError as error:
-            yield line_number, None, f"JSON invalide : {error.msg}"
+            yield line_number, None, f"Некорректный JSON: {error.msg}"
             continue
 
         if not isinstance(data, dict):
@@ -52,7 +52,7 @@ def iter_jsonl_results(
             data = json.loads(line)
 
         except json.JSONDecodeError as error:
-            yield line_number, None, f"JSON invalide : {error.msg}"
+            yield line_number, None, f"Некорректный JSON: {error.msg}"
             continue
 
         if not isinstance(data, dict):

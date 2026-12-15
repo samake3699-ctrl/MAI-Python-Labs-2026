@@ -74,7 +74,7 @@ def measure_once_optimized(
         ):
             if error or submission is None:
                 raise ValueError(
-                    f"Ligne {line_number} invalide : {error}"
+                    f"Некорректная строка {line_number}: {error}"
                 )
 
             scores = optimized_scores(

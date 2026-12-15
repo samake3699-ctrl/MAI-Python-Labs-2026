@@ -30,7 +30,7 @@ class TestStreaming(unittest.TestCase):
             self.assertIsNone(results[0][2])
 
             self.assertIsNone(results[1][1])
-            self.assertIn("JSON invalide", results[1][2])
+            self.assertIn("Некорректный JSON", results[1][2])
 
             self.assertEqual(results[2][1]["submission_id"], "sub-003")
             self.assertIsNone(results[2][2])

@@ -68,7 +68,7 @@ class TestRetryRunner(unittest.TestCase):
         def operation():
             attempts.append(1)
             raise PermanentAnalysisError(
-                "JSON invalide", "INVALID_SCHEMA"
+                "Некорректный JSON", "INVALID_SCHEMA"
             )
 
         with self.assertRaises(PermanentAnalysisError):

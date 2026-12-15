@@ -23,7 +23,7 @@ def categorize(
     """Пояснение к реализации компонента."""
 
     if not 0 <= threshold <= 1:
-        raise ValueError("Seuil invalide")
+        raise ValueError("Некорректный порог")
 
     score = get_score(pair, method)
 

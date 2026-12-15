@@ -143,7 +143,7 @@ def main() -> None:
     )
 
     print("Задание с ошибкой:", result["failed_job_id"])
-    print("Tache reussie :", result["successful_job_id"])
+    print("Успешное задание:", result["successful_job_id"])
     print(
         "Вызовов неисправного плагина:",
         result["failed_plugin_calls"],

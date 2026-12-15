@@ -135,7 +135,7 @@ class SQLiteAttemptRepository:
 
         if status not in allowed:
             raise ValueError(
-                f"Statut final invalide : {status}"
+                f"Некорректный итоговый статус: {status}"
             )
 
         if duration_ms < 0:

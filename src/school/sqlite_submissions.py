@@ -60,7 +60,7 @@ class SQLiteSubmissionRepository:
                 for item in errors
             )
             raise ValueError(
-                f"Soumission invalide : {details}"
+                f"Некорректная работа: {details}"
             )
 
         payload = asdict(submission)

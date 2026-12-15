@@ -68,7 +68,7 @@ def run_workflow(
     database_path: str | Path,
     submission_path: str | Path = SAMPLE,
 ) -> dict:
-    """Soumission, analyse, decision et retour etudiant."""
+    """Приём работы, анализ, решение преподавателя и обратная связь."""
 
     database = Path(database_path).resolve()
     source = Path(submission_path).resolve()
@@ -86,7 +86,7 @@ def run_workflow(
     request_key = f"request-{unique_id}"
     decision_id = f"decision-{unique_id}"
 
-    # 1. Etudiant : soumission deja validee
+    # 1. Работа студента уже прошла проверку
     # Пояснение к реализации компонента.
     submission = call_cli(
         "src.school.lab3_cli",
@@ -157,8 +157,8 @@ def run_workflow(
         job_id,
     )
 
-    # 4. Vue etudiant :
-    # Retour limite aux champs pedagogiques.
+    # 4. Представление для студента:
+    # Только поля, предназначенные для обучения.
     # Пояснение к реализации компонента.
     # Пояснение к реализации компонента.
     result = saved_report["result"]

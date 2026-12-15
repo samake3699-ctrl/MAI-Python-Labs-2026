@@ -36,7 +36,7 @@ def check_evidence(
             or end > line_count
         ):
             raise ValueError(
-                f"Некорректная ссылка на строки : lignes "
+                f"Некорректная ссылка на строки: "
                 f"{side} {start}-{end}"
             )
 
@@ -54,7 +54,7 @@ def audit_corpus(directory: str | Path) -> dict:
     ):
         if error or submission is None:
             raise ValueError(
-                f"Soumission invalide ligne {number}: {error}"
+                f"Некорректная работа, строка {number}: {error}"
             )
 
         if submission.submission_id in submissions:

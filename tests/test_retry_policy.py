@@ -20,7 +20,7 @@ class TestRetryPolicy(unittest.TestCase):
 
     def test_permanent_error(self):
         error = PermanentAnalysisError(
-            "JSON invalide", "INVALID_SCHEMA"
+            "Некорректный JSON", "INVALID_SCHEMA"
         )
         self.assertFalse(self.policy.should_retry(error, 1))
 

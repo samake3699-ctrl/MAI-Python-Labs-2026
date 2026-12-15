@@ -184,7 +184,7 @@ class TestCooperativeCancellation(unittest.TestCase):
         job = make_job(6)
 
         def invalid(token):
-            raise ValueError("Code invalide")
+            raise ValueError("Некорректный код")
 
         with BoundedJobExecutor(1, 0) as executor:
             future = executor.submit_cooperative(

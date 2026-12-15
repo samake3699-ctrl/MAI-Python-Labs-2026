@@ -38,7 +38,7 @@ def prepare_load(
     for number, data, error in iter_jsonl_results(source):
         if error or data is None:
             raise ValueError(
-                f"Corpus invalide, ligne {number}: {error}"
+                f"Некорректный корпус, строка {number}: {error}"
             )
 
         examples.append(data)
@@ -91,7 +91,7 @@ def measure_once(
         ):
             if error or submission is None:
                 raise ValueError(
-                    f"Ligne {line_number} invalide: {error}"
+                    f"Некорректная строка {line_number}: {error}"
                 )
 
             token_score = compare_python_code(

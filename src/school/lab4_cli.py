@@ -110,7 +110,7 @@ def main(argv: list[str] | None = None) -> int:
         job = jobs.get(args.job_id)
 
         if job is None:
-            print("Tache introuvable", file=sys.stderr)
+            print("Задание не найдено", file=sys.stderr)
             return 2
 
         reports = SQLiteReportRepository(args.db)
@@ -131,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
         jobs = SQLiteJobRepository(args.db)
 
         if jobs.get(args.job_id) is None:
-            print("Tache introuvable", file=sys.stderr)
+            print("Задание не найдено", file=sys.stderr)
             return 2
 
         attempts = SQLiteAttemptRepository(args.db)

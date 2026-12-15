@@ -34,7 +34,7 @@ def _jsonl_objects(path: Path) -> list[dict[str, object]]:
     records: list[dict[str, object]] = []
     for line_number, record, error in iter_jsonl_results(path):
         if error is not None or record is None:
-            raise ValueError(f"{path.name}, ligne {line_number} : {error}")
+            raise ValueError(f"{path.name}, строка {line_number}: {error}")
         records.append(record)
     return records
 
@@ -50,9 +50,9 @@ def load_scored_pairs(
         directory / "submissions.jsonl"
     ):
         if error is not None or submission is None:
-            raise ValueError(f"submissions.jsonl, ligne {line_number} : {error}")
+            raise ValueError(f"submissions.jsonl, строка {line_number}: {error}")
         if submission.submission_id in submissions:
-            raise ValueError(f"Soumission répétée : {submission.submission_id}")
+            raise ValueError(f"Повторная работа: {submission.submission_id}")
         submissions[submission.submission_id] = submission
 
     provenance: dict[str, dict[str, object]] = {}
@@ -62,9 +62,9 @@ def load_scored_pairs(
         split = record.get("split")
         family = record.get("family_id")
         if not isinstance(submission_id, str) or submission_id not in submissions:
-            raise ValueError(f"Provenance Неизвестная : {submission_id}")
+            raise ValueError(f"Неизвестные сведения о происхождении: {submission_id}")
         if submission_id in provenance:
-            raise ValueError(f"Provenance répétée : {submission_id}")
+            raise ValueError(f"Повторные сведения о происхождении: {submission_id}")
         if split not in split_families or not isinstance(family, str) or not family:
             raise ValueError(f"Некорректное происхождение для {submission_id}")
         provenance[submission_id] = record
@@ -73,7 +73,7 @@ def load_scored_pairs(
     if len(provenance) != len(submissions):
         raise ValueError("У некоторых работ отсутствуют сведения о происхождении")
     if split_families["tuning"] & split_families["evaluation"]:
-        raise ValueError("Пересечение семейств entre tuning et evaluation")
+        raise ValueError("Пересечение семейств между tuning и evaluation")
 
     pairs: list[ScoredPair] = []
     seen_pairs: set[str] = set()
@@ -85,7 +85,7 @@ def load_scored_pairs(
         label = record.get("derivation_relation")
         template_only = record.get("template_only")
         if not isinstance(pair_id, str) or pair_id in seen_pairs:
-            raise ValueError(f"Identifiant de paire absent ou répété : {pair_id}")
+            raise ValueError(f"Идентификатор пары отсутствует или повторяется: {pair_id}")
         seen_pairs.add(pair_id)
         if left_id not in submissions or right_id not in submissions:
             raise ValueError(f"Неизвестная работа в {pair_id}")
@@ -96,16 +96,16 @@ def load_scored_pairs(
         left = submissions[left_id]
         right = submissions[right_id]
         if left.submission_id == right.submission_id or left.student_id == right.student_id:
-            raise ValueError(f"Self-match ou même étudiant : {pair_id}")
+            raise ValueError(f"Совпадение работы или одного студента: {pair_id}")
         if left.assignment_id != right.assignment_id:
-            raise ValueError(f"Devoirs différents : {pair_id}")
+            raise ValueError(f"Разные задания: {pair_id}")
         if provenance[left_id]["split"] != split or provenance[right_id]["split"] != split:
             raise ValueError(f"Пара пересекает выборки: {pair_id}")
         if (
             provenance[left_id]["family_id"] != record.get("left_family_id")
             or provenance[right_id]["family_id"] != record.get("right_family_id")
         ):
-            raise ValueError(f"Famille incohérente : {pair_id}")
+            raise ValueError(f"Несогласованное семейство: {pair_id}")
 
         candidate = next(iter(iter_candidates(left, [right], active_templates)))
         pairs.append(
@@ -131,7 +131,7 @@ def get_score(pair: ScoredPair, method: Method) -> float | None:
         return pair.token_score
     if method == "ast":
         return pair.ast_score
-    raise ValueError(f"Méthode Неизвестная : {method}")
+    raise ValueError(f"Неизвестный метод: {method}")
 
 
 def confusion_metrics(
@@ -254,7 +254,7 @@ def main() -> None:
             f"| precision={summary['precision']:.3f} "
             f"| recall={summary['recall']:.3f} "
             f"| F1={summary['f1']:.3f} "
-            f"| indéterminés={summary['undefined']}/{summary['total_pairs']}"
+            f"| неопределено={summary['undefined']}/{summary['total_pairs']}"
         )
 
 
