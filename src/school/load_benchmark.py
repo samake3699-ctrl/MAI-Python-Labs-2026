@@ -387,7 +387,7 @@ def main() -> None:
     print(
         "Отчёты сохранены:",
         args.output,
-        "et",
+        "и",
         markdown_path,
     )
 

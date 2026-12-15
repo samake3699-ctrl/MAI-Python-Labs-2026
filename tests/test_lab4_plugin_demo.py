@@ -53,7 +53,7 @@ class TestLab4PluginDemo(unittest.TestCase):
         self.assertEqual(reports.count(), 1)
 
         # Постоянная ошибка не должна
-        # provoquer plusieurs tentatives.
+        # вызывать повторные попытки.
         self.assertEqual(
             result["failed_plugin_calls"], 1
         )

@@ -36,28 +36,28 @@ class TestErrorCategories(unittest.TestCase):
         pair = sample_pair(True, 0.9)
         self.assertEqual(
             categorize(pair, "token", 0.5),
-            "vrai_positif",
+            "true_positive",
         )
 
     def test_false_positive(self):
         pair = sample_pair(False, 0.9)
         self.assertEqual(
             categorize(pair, "token", 0.5),
-            "faux_positif",
+            "false_positive",
         )
 
     def test_false_negative(self):
         pair = sample_pair(True, 0.1)
         self.assertEqual(
             categorize(pair, "token", 0.5),
-            "faux_negatif",
+            "false_negative",
         )
 
     def test_true_negative(self):
         pair = sample_pair(False, 0.1)
         self.assertEqual(
             categorize(pair, "token", 0.5),
-            "vrai_negatif",
+            "true_negative",
         )
 
     def test_undefined_score(self):
@@ -74,7 +74,7 @@ class TestErrorCategories(unittest.TestCase):
 
     def test_authorized_template_explanation(self):
         message = explain_case(
-            "faux_positif",
+            "false_positive",
             template_only=True,
         )
         self.assertIn("разрешённый шаблон", message)
@@ -105,7 +105,7 @@ class TestCorpusAnalysis(unittest.TestCase):
         ]
 
         self.assertEqual(
-            result["faux_positif"],
+            result["false_positive"],
             1,
         )
 
@@ -114,8 +114,8 @@ class TestCorpusAnalysis(unittest.TestCase):
             result = self.analysis["summary"]["ast"][split]
 
             self.assertEqual(
-                result["faux_positif"]
-                + result["faux_negatif"],
+                result["false_positive"]
+                + result["false_negative"],
                 0,
             )
 

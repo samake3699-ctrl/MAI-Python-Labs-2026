@@ -37,7 +37,7 @@ def run_cpu_mode(
 ) -> dict:
 
     if mode not in {"sequential", "threads", "processes"}:
-        raise ValueError(f"Mode inconnu : {mode}")
+        raise ValueError(f"Неизвестный режим: {mode}")
 
     if workers < 1 or not tasks:
         raise ValueError("Некорректные параметры")

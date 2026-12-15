@@ -97,7 +97,7 @@ def run_workflow(
 
     submission_id = submission["submission_id"]
 
-    # 2. Systeme : analyse et enregistrement.
+    # 2. Система: анализ и сохранение результатов.
     analysis = call_cli(
         "src.school.lab3_cli",
         database,
@@ -147,7 +147,7 @@ def run_workflow(
         "--outcome",
         "needs_clarification",
         "--rationale",
-        "Verification pedagogique necessaire",
+        "Требуется педагогическая проверка",
     )
 
     history = call_cli(

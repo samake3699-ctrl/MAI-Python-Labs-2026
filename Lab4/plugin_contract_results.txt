@@ -1,9 +1,4 @@
-test_duplicate_plugin_id_is_rejected (test_lab4_keyword_plugin_contract.TestKeywordPluginContract.test_duplicate_plugin_id_is_rejected) ... ok
-test_registry_creates_new_plugin (test_lab4_keyword_plugin_contract.TestKeywordPluginContract.test_registry_creates_new_plugin) ... ok
-test_service_uses_registered_plugin (test_lab4_keyword_plugin_contract.TestKeywordPluginContract.test_service_uses_registered_plugin) ... ok
-test_student_code_not_executed (test_lab4_keyword_plugin_contract.TestKeywordPluginContract.test_student_code_not_executed) ... ok
-
 ----------------------------------------------------------------------
-Ran 4 tests in 0.001s
+Ran 4 tests in 0.000s
 
 OK

@@ -23,7 +23,7 @@ from .teacher_decisions import (
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Lab 4 : diagnostic, recuperation et decisions"
+        description="Лабораторная работа 4: диагностика, восстановление и решения преподавателя"
     )
 
     parser.add_argument(

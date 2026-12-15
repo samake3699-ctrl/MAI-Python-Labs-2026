@@ -10,7 +10,7 @@
   ],
   "python": "3.14.8",
   "platform": "Windows-11-10.0.22631-SP0",
-  "memory_profiler": "tracemalloc : allocations Python, pas RAM totale du processus",
+  "memory_profiler": "tracemalloc: выделения памяти Python, не вся оперативная память процесса",
   "generation_included_in_timing": false,
   "results": [
     {

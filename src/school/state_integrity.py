@@ -154,7 +154,7 @@ class SQLiteStateInspector:
 
             if status not in valid_statuses:
                 errors.append(
-                    f"{job_id}: statut inconnu {status}"
+                    f"{job_id}: неизвестный статус {status}"
                 )
 
         return {

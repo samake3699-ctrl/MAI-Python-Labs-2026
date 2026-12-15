@@ -8,7 +8,7 @@
     5000
   ],
   "generation_included_in_timing": false,
-  "memory_profiler": "tracemalloc : allocations Python seulement",
+  "memory_profiler": "tracemalloc: только выделения памяти Python",
   "results": [
     {
       "size": 100,

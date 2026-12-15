@@ -230,7 +230,7 @@ def benchmark(
         "python": sys.version.split()[0],
         "platform": platform.platform(),
         "memory_profiler": (
-            "tracemalloc : allocations Python, "
+            "tracemalloc: выделения памяти Python, "
             "не вся оперативная память процесса"
         ),
         "generation_included_in_timing": False,

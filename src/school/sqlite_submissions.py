@@ -191,7 +191,7 @@ def main() -> None:
 
         except (TypeError, ValueError, AttributeError) as error:
             counts["invalid"] += 1
-            print(f"Ligne {line_number} : {error}")
+            print(f"Строка {line_number}: {error}")
 
     print(
         " | ".join(

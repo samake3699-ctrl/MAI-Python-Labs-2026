@@ -179,7 +179,7 @@ def benchmark_optimized(
         "sizes": list(sizes),
         "generation_included_in_timing": False,
         "memory_profiler": (
-            "tracemalloc : allocations Python seulement"
+            "tracemalloc: только выделения памяти Python"
         ),
         "results": rows,
     }

@@ -122,7 +122,7 @@ def main() -> None:
 
     print(
         f"Audit OK : {report['n_submissions']} "
-        f"работ, {report['n_pairs']} paires"
+        f"работ, {report['n_pairs']} пар"
     )
 
     print(

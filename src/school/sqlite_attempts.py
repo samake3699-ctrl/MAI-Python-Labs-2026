@@ -90,7 +90,7 @@ class SQLiteAttemptRepository:
 
         if not job_id or not correlation_id or not analyzer_version:
             raise ValueError(
-                "идентификаторы et version obligatoires"
+                "Идентификаторы и версия обязательны"
             )
 
         now = datetime.now(

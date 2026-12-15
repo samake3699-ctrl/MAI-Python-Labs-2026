@@ -254,10 +254,10 @@ def main() -> None:
     else:
         print("Отчёт найден после повторного запуска")
 
-    print("Statut :", jobs.get(job_id).status.value)
+    print("Статус:", jobs.get(job_id).status.value)
     print("Отчёт:", reports.get(job_id)["result"])
     print("Количество отчётов:", reports.count())
-    print("Base SQLite :", args.db)
+    print("База SQLite:", args.db)
 
 
 if __name__ == "__main__":

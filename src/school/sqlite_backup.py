@@ -1,5 +1,5 @@
 
-"""Sauvegarde, restauration et verification SQLite - Lab 4."""
+"""Резервное копирование, восстановление и проверка SQLite — лабораторная работа 4."""
 
 from __future__ import annotations
 
@@ -46,14 +46,14 @@ def _copy_database(
 
     if source.resolve() == target.resolve():
         raise ValueError(
-            "Source et destination identiques"
+            "Исходный и целевой пути совпадают"
         )
 
     verify_database(source)
 
     if target.exists():
         raise FileExistsError(
-            f"Destination deja presente : {target}"
+            f"Файл назначения уже существует: {target}"
         )
 
     target.parent.mkdir(
@@ -105,7 +105,7 @@ def restore_sqlite(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Sauvegarde et restauration SQLite"
+        description="Резервное копирование и восстановление SQLite"
     )
 
     parser.add_argument(

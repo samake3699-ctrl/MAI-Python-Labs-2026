@@ -33,33 +33,33 @@ def categorize(
     alerte = score >= threshold
 
     if alerte and pair.derivation_relation:
-        return "vrai_positif"
+        return "true_positive"
 
     if alerte and not pair.derivation_relation:
-        return "faux_positif"
+        return "false_positive"
 
     if not alerte and pair.derivation_relation:
-        return "faux_negatif"
+        return "false_negative"
 
-    return "vrai_negatif"
+    return "true_negative"
 
 
 def explain_case(category: str, template_only: bool) -> str:
     """Проверка ошибок и обработка исключений."""
 
-    if category == "faux_positif" and template_only:
+    if category == "false_positive" and template_only:
         return (
             "Оба решения используют разрешённый шаблон. "
             "Такое сходство не доказывает плагиат."
         )
 
-    if category == "faux_positif":
+    if category == "false_positive":
         return (
             "Два независимых решения могут иметь "
             "общие структурные элементы."
         )
 
-    if category == "faux_negatif":
+    if category == "false_negative":
         return (
             "Сходство не обнаружено. "
             "Проверьте преобразования и порог."
@@ -88,10 +88,10 @@ def analyze_errors(directory: str | Path) -> dict:
         for split in ("tuning", "evaluation"):
 
             counters = {
-                "vrai_positif": 0,
-                "vrai_negatif": 0,
-                "faux_positif": 0,
-                "faux_negatif": 0,
+                "true_positive": 0,
+                "true_negative": 0,
+                "false_positive": 0,
+                "false_negative": 0,
                 "indetermine": 0,
             }
 
@@ -107,8 +107,8 @@ def analyze_errors(directory: str | Path) -> dict:
                 counters[category] += 1
 
                 if category not in (
-                    "faux_positif",
-                    "faux_negatif",
+                    "false_positive",
+                    "false_negative",
                 ):
                     continue
 
@@ -172,8 +172,8 @@ def render_markdown(analysis: dict) -> str:
         for split, counts in splits.items():
             lines.append(
                 f"| {method} | {split} | "
-                f"{counts['faux_positif']} | "
-                f"{counts['faux_negatif']} |"
+                f"{counts['false_positive']} | "
+                f"{counts['false_negative']} |"
             )
 
     lines.extend(["", "## Разбор примеров", ""])
@@ -202,7 +202,7 @@ def render_markdown(analysis: dict) -> str:
             lines.append(
                 "- Строки: "
                 f"{evidence['left_start']}-"
-                f"{evidence['left_end']} et "
+                f"{evidence['left_end']} и "
                 f"{evidence['right_start']}-"
                 f"{evidence['right_end']}"
             )
@@ -251,8 +251,8 @@ def main() -> None:
         for split, counts in splits.items():
             print(
                 f"{method.upper()} / {split} : "
-                f"FP={counts['faux_positif']} "
-                f"FN={counts['faux_negatif']}"
+                f"FP={counts['false_positive']} "
+                f"FN={counts['false_negative']}"
             )
 
     print(
