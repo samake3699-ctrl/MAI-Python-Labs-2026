@@ -1,5 +1,5 @@
 
-"""Rapports SQLite : sauvegarde atomique du résultat et du statut."""
+"""Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
 from __future__ import annotations
 
@@ -16,17 +16,17 @@ from .sqlite_jobs import SQLiteJobRepository
 
 
 class SQLiteReportRepository:
-    """Stocker les rapports des tâches dans SQLite."""
+    """Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
     def __init__(self, database_path: str | Path):
         self.path = Path(database_path)
 
         if str(self.path) == ":memory:":
-            raise ValueError("Utiliser un fichier SQLite")
+            raise ValueError("Укажите файл SQLite")
 
         self.path.parent.mkdir(parents=True, exist_ok=True)
 
-        # S'assurer que la table jobs existe.
+        # Управление заданиями и ограничением конкурентного выполнения.
         SQLiteJobRepository(self.path)
 
         with closing(self._connect()) as connection:
@@ -46,8 +46,8 @@ class SQLiteReportRepository:
                     )
                 """)
 
-                # Interdire de passer à succeeded
-                # sans avoir enregistré un rapport.
+                # Пояснение к реализации компонента.
+                # Формирование и сохранение результатов анализа.
                 connection.execute("""
                     CREATE TRIGGER IF NOT EXISTS
                         jobs_success_requires_report
@@ -79,11 +79,11 @@ class SQLiteReportRepository:
         job_id: str,
         result: dict,
     ) -> None:
-        """Enregistrer rapport et réussite dans une transaction."""
+        """Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
         if not isinstance(result, dict) or not result:
             raise ValueError(
-                "Le rapport doit être un dictionnaire non vide"
+                "Отчёт должен быть непустым словарём"
             )
 
         if not all(
@@ -91,7 +91,7 @@ class SQLiteReportRepository:
             for key in result
         ):
             raise ValueError(
-                "Les clés du rapport doivent être des chaînes"
+                "Ключи отчёта должны быть строками"
             )
 
         serialized = json.dumps(
@@ -112,7 +112,7 @@ class SQLiteReportRepository:
 
         with closing(self._connect()) as connection:
             with connection:
-                # Protéger l'opération contre les
+                # Пояснение к реализации компонента.
                 # modifications concurrentes.
                 connection.execute("BEGIN IMMEDIATE")
 
@@ -123,15 +123,15 @@ class SQLiteReportRepository:
 
                 if job is None:
                     raise KeyError(
-                        f"Tâche inconnue : {job_id}"
+                        f"Неизвестное задание: {job_id}"
                     )
 
                 if job["status"] != JobStatus.RUNNING.value:
                     raise ValueError(
-                        "Le rapport exige une tâche en cours (running)"
+                        "Для отчёта необходимо выполняющееся задание (running)"
                     )
 
-                # Première opération : sauvegarder le rapport.
+                # Формирование и сохранение результатов анализа.
                 connection.execute("""
                     INSERT INTO analysis_reports (
                         job_id,
@@ -157,7 +157,7 @@ class SQLiteReportRepository:
                     now,
                 ))
 
-                # Deuxième opération : enregistrer la réussite.
+                # Пояснение к реализации компонента.
                 updated = connection.execute("""
                     UPDATE jobs
                     SET status = 'succeeded',
@@ -169,14 +169,14 @@ class SQLiteReportRepository:
 
                 if updated.rowcount != 1:
                     raise RuntimeError(
-                        "État de tâche modifié simultanément"
+                        "Состояние задания было изменено параллельно"
                     )
 
-                # Si aucune erreur ne survient,
-                # la transaction est validée automatiquement.
+                # Проверка ошибок и обработка исключений.
+                # Работа с постоянным хранилищем SQLite и согласованностью данных.
 
     def get(self, job_id: str) -> dict | None:
-        """Retrouver un rapport sauvegardé."""
+        """Формирование и сохранение результатов анализа."""
 
         with closing(self._connect()) as connection:
             row = connection.execute(
@@ -204,7 +204,7 @@ class SQLiteReportRepository:
         }
 
     def count(self) -> int:
-        """Compter les rapports enregistrés."""
+        """Формирование и сохранение результатов анализа."""
 
         with closing(self._connect()) as connection:
             return connection.execute(
@@ -250,13 +250,13 @@ def main() -> None:
             },
         )
 
-        print("Rapport et réussite enregistrés ensemble")
+        print("Отчёт и успешный статус сохранены атомарно")
     else:
-        print("Rapport retrouvé après une nouvelle exécution")
+        print("Отчёт найден после повторного запуска")
 
     print("Statut :", jobs.get(job_id).status.value)
-    print("Rapport :", reports.get(job_id)["result"])
-    print("Nombre de rapports :", reports.count())
+    print("Отчёт:", reports.get(job_id)["result"])
+    print("Количество отчётов:", reports.count())
     print("Base SQLite :", args.db)
 
 

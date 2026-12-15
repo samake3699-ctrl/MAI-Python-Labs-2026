@@ -1,5 +1,5 @@
 
-"""Tests des quatre commandes CLI du Lab 3."""
+"""Проверка корректности и ожидаемого поведения."""
 
 import json
 import subprocess
@@ -156,7 +156,7 @@ class TestLab3CLI(unittest.TestCase):
 
     def test_unknown_submission(self):
         with self.assertRaisesRegex(
-            ValueError, "inconnue"
+            ValueError, "Неизвестная"
         ):
             self.command(
                 "analyze",

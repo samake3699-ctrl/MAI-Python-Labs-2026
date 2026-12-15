@@ -1,5 +1,5 @@
 
-"""Tests de l'annulation persistante des tâches."""
+"""Управление временем выполнения и остановкой операций."""
 
 import threading
 import tempfile
@@ -37,7 +37,7 @@ class TestPersistentCancellation(unittest.TestCase):
         def slow():
             started.set()
             if not release.wait(5):
-                raise TimeoutError("Test bloqué")
+                raise TimeoutError("Тест заблокирован")
             return {"done": True}
 
         with PersistentAnalysisService(
@@ -85,7 +85,7 @@ class TestPersistentCancellation(unittest.TestCase):
 
             first.result(timeout=5)
 
-        # Réouverture : l'annulation est conservée.
+        # Управление временем выполнения и остановкой операций.
         with PersistentAnalysisService(
             self.path
         ) as reopened:
@@ -103,7 +103,7 @@ class TestPersistentCancellation(unittest.TestCase):
         def slow():
             started.set()
             if not release.wait(5):
-                raise TimeoutError("Test bloqué")
+                raise TimeoutError("Тест заблокирован")
             return {"done": True}
 
         with PersistentAnalysisService(
@@ -171,7 +171,7 @@ class TestPersistentCancellation(unittest.TestCase):
         def slow():
             started.set()
             if not release.wait(5):
-                raise TimeoutError("Test bloqué")
+                raise TimeoutError("Тест заблокирован")
             return {"done": True}
 
         with PersistentAnalysisService(
@@ -228,7 +228,7 @@ class TestPersistentCancellation(unittest.TestCase):
         def slow():
             started.set()
             if not release.wait(5):
-                raise TimeoutError("Test bloqué")
+                raise TimeoutError("Тест заблокирован")
             return {"done": True}
 
         def forbidden():

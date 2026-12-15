@@ -18,7 +18,7 @@ def execute_with_retry(
     sleep_fn: Callable[[float], None] = time.sleep,
     random_fn: Callable[[], float] = random.random,
 ) -> T:
-    """Execute une operation avec des tentatives limitees."""
+    """Пояснение к реализации компонента."""
 
     for attempt_no in range(1, policy.max_attempts + 1):
         try:

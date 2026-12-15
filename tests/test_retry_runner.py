@@ -105,7 +105,7 @@ class TestRetryRunner(unittest.TestCase):
 
         def operation():
             attempts.append(1)
-            raise ValueError("Erreur inattendue")
+            raise ValueError("Непредвиденная ошибка")
 
         with self.assertRaises(ValueError):
             execute_with_retry(

@@ -1,5 +1,5 @@
 
-"""Modèle des tâches d'analyse pour le laboratoire 3."""
+"""Сравнение программ с использованием признаков кода."""
 
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -56,11 +56,11 @@ class AnalysisJob:
             for value in required
         ):
             raise ValueError(
-                "Chaque identifiant et hash doit être non vide"
+                "Идентификатор и хеш не должны быть пустыми"
             )
 
         if self.attempt_no < 1:
-            raise ValueError("attempt_no doit être >= 1")
+            raise ValueError("attempt_no должен быть >= 1")
 
     def transition(
         self,
@@ -68,7 +68,7 @@ class AnalysisJob:
         *,
         error: str | None = None,
     ) -> None:
-        """Changer de statut selon les transitions autorisées."""
+        """Пояснение к реализации компонента."""
 
         if new_status not in ALLOWED_TRANSITIONS.get(
             self.status, set()

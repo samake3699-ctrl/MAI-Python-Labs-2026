@@ -43,7 +43,7 @@ class TestLab2Audit(unittest.TestCase):
 
     def test_out_of_bounds_line_range_is_rejected(self):
         with self.assertRaisesRegex(
-            ValueError, "Preuve invalide"
+            ValueError, "Некорректная ссылка на строки"
         ):
             check_evidence(
                 {
@@ -75,7 +75,7 @@ class TestLab2Audit(unittest.TestCase):
         )
 
         with self.assertRaisesRegex(
-            ValueError, "Fuite de familles"
+            ValueError, "Пересечение семейств"
         ):
             audit_corpus(self.directory)
 

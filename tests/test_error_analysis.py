@@ -14,7 +14,7 @@ from src.school.error_analysis import (
 
 
 def sample_pair(label, score, template_only=False):
-    """Construire une paire fictive pour les tests."""
+    """Проверка корректности и ожидаемого поведения."""
 
     return ScoredPair(
         pair_id="test-pair",
@@ -77,7 +77,7 @@ class TestErrorCategories(unittest.TestCase):
             "faux_positif",
             template_only=True,
         )
-        self.assertIn("modèle autorisé", message)
+        self.assertIn("разрешённый шаблон", message)
 
 
 class TestCorpusAnalysis(unittest.TestCase):
@@ -128,7 +128,7 @@ class TestCorpusAnalysis(unittest.TestCase):
     def test_markdown_report(self):
         markdown = render_markdown(self.analysis)
 
-        self.assertIn("Études de cas", markdown)
+        self.assertIn("Разбор примеров", markdown)
         self.assertIn("evaluation", markdown)
         self.assertIn("tuning", markdown)
 

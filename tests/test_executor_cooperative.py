@@ -1,5 +1,5 @@
 
-"""Tests de l'arrêt coopératif du TP3."""
+"""Управление временем выполнения и остановкой операций."""
 
 import threading
 import unittest
@@ -68,7 +68,7 @@ class TestCooperativeCancellation(unittest.TestCase):
             started.set()
 
             if not release.wait(5):
-                raise TimeoutError("Test bloqué")
+                raise TimeoutError("Тест заблокирован")
 
             token.checkpoint()
             return 123
@@ -111,7 +111,7 @@ class TestCooperativeCancellation(unittest.TestCase):
             started.set()
 
             if not release.wait(5):
-                raise TimeoutError("Test bloqué")
+                raise TimeoutError("Тест заблокирован")
 
             return "ok"
 
@@ -158,7 +158,7 @@ class TestCooperativeCancellation(unittest.TestCase):
             started.set()
 
             if not release.wait(5):
-                raise TimeoutError("Test bloqué")
+                raise TimeoutError("Тест заблокирован")
 
         with BoundedJobExecutor(1, 0) as executor:
             with self.assertRaises(KeyError):

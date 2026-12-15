@@ -22,7 +22,7 @@ class TestAnalysisFailures(unittest.TestCase):
 
     def test_transient_error(self):
         error = TransientAnalysisError(
-            "Base de donnees occupee",
+            "База данных занята",
             "DB_BUSY"
         )
 

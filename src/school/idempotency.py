@@ -1,5 +1,5 @@
 
-"""Réservation atomique des demandes d'analyse avec SQLite."""
+"""Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from .sqlite_jobs import SQLiteJobRepository
 
 
 class IdempotencyConflictError(ValueError):
-    """Même clé utilisée pour une demande différente."""
+    """Один ключ использован для разных запросов."""
 
 
 @dataclass(frozen=True)
@@ -26,7 +26,7 @@ class RegistrationResult:
 
 
 class SQLiteIdempotencyRegistry:
-    """Associer une clé de requête à un seul job durable."""
+    """Управление заданиями и ограничением конкурентного выполнения."""
 
     def __init__(self, database_path: str | Path):
         self.path = Path(database_path)
@@ -57,10 +57,10 @@ class SQLiteIdempotencyRegistry:
 
     @staticmethod
     def _fingerprint(job: AnalysisJob) -> str:
-        """Calculer l'empreinte des paramètres de la demande."""
+        """Проверка параметров и конфигурации."""
 
-        # job_id n'est pas inclus :
-        # une demande répétée peut proposer un autre job_id.
+        # Управление заданиями и ограничением конкурентного выполнения.
+        # Управление заданиями и ограничением конкурентного выполнения.
         payload = {
             "submission_id": job.submission_id,
             "submission_hash": job.submission_hash,
@@ -85,7 +85,7 @@ class SQLiteIdempotencyRegistry:
         idempotency_key: str,
         job: AnalysisJob,
     ) -> RegistrationResult:
-        """Enregistrer une demande et sa tâche atomiquement."""
+        """Управление заданиями и ограничением конкурентного выполнения."""
 
         if (
             not isinstance(idempotency_key, str)
@@ -93,8 +93,8 @@ class SQLiteIdempotencyRegistry:
             or idempotency_key != idempotency_key.strip()
         ):
             raise ValueError(
-                "Clé d'idempotence invalide "
-                "(1 à 128 caractères)"
+                "Некорректный ключ идемпотентности "
+                "(от 1 до 128 символов)"
             )
 
         if (
@@ -104,8 +104,8 @@ class SQLiteIdempotencyRegistry:
             or job.error is not None
         ):
             raise ValueError(
-                "La nouvelle tâche doit être QUEUED "
-                "et non démarrée"
+                "Новое задание должно иметь статус QUEUED "
+                "и ещё не выполняться"
             )
 
         fingerprint = self._fingerprint(job)
@@ -126,8 +126,8 @@ class SQLiteIdempotencyRegistry:
                 if existing is not None:
                     if existing["request_sha256"] != fingerprint:
                         raise IdempotencyConflictError(
-                            "Clé réutilisée avec des "
-                            "paramètres différents"
+                            "Ключ повторно использован с "
+                            "другими параметрами"
                         )
 
                     return RegistrationResult(
@@ -135,7 +135,7 @@ class SQLiteIdempotencyRegistry:
                         False,
                     )
 
-                # Nouvelle demande : enregistrer le job.
+                # Управление заданиями и ограничением конкурентного выполнения.
                 connection.execute("""
                     INSERT INTO jobs (
                         job_id,
@@ -165,7 +165,7 @@ class SQLiteIdempotencyRegistry:
                     None,
                 ))
 
-                # Associer la clé au job dans la même transaction.
+                # Работа с постоянным хранилищем SQLite и согласованностью данных.
                 connection.execute("""
                     INSERT INTO idempotency_requests (
                         idempotency_key,
@@ -186,7 +186,7 @@ class SQLiteIdempotencyRegistry:
         idempotency_key: str,
         job_id: str,
     ) -> bool:
-        """Supprimer une réservation refusée avant son exécution."""
+        """Пояснение к реализации компонента."""
 
         with closing(self._connect()) as connection:
             with connection:
@@ -221,13 +221,13 @@ class SQLiteIdempotencyRegistry:
 
                 if deleted != 1:
                     raise RuntimeError(
-                        "Nettoyage transactionnel incohérent"
+                        "Несогласованная транзакционная очистка"
                     )
 
                 return True
 
     def count(self) -> int:
-        """Compter les clés enregistrées."""
+        """Пояснение к реализации компонента."""
 
         with closing(self._connect()) as connection:
             return connection.execute(
@@ -270,17 +270,17 @@ def main() -> None:
     )
 
     print(
-        f"Première demande : "
-        f"job={first.job_id}, créé={first.created}"
+        f"Первый запрос: "
+        f"job={first.job_id}, создан={first.created}"
     )
 
     print(
-        f"Demande répétée : "
-        f"job={second.job_id}, créé={second.created}"
+        f"Повторный запрос: "
+        f"job={second.job_id}, создан={second.created}"
     )
 
     print(
-        f"Clés enregistrées : {registry.count()}"
+        f"Зарегистрировано ключей: {registry.count()}"
     )
 
     print(f"Base SQLite : {args.db}")

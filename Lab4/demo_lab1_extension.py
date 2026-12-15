@@ -1,4 +1,4 @@
-"""Demonstration simple demandee lors de la soutenance du Lab 1."""
+"""Пояснение к реализации компонента."""
 
 from src.school.ai_declaration_analyzer import AIDeclarationAnalyzer
 from src.school.analysis import AnalysisContext

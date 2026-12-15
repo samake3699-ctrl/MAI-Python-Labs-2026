@@ -1,5 +1,5 @@
 
-"""Récupération atomique des tâches et tentatives du Lab 4."""
+"""Восстановление состояния после прерывания."""
 
 from __future__ import annotations
 
@@ -21,18 +21,11 @@ from .recovery import (
 def recover_lab4_pipeline(
     database_path: str | Path,
 ) -> dict[str, int]:
-    """
-    Récupérer les tâches interrompues et leur historique.
-
-    IMPORTANT :
-    À appeler au démarrage uniquement lorsque
-    aucun ancien worker n'utilise cette base.
-    Les analyses ne sont pas relancées automatiquement.
-    """
+    """Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
     path = Path(database_path)
 
-    # Vérifier ou créer les tables nécessaires.
+    # Проверка корректности и ожидаемого поведения.
     SQLiteJobRepository(path)
     SQLiteReportRepository(path)
     SQLiteAttemptRepository(path)
@@ -45,11 +38,11 @@ def recover_lab4_pipeline(
 
         connection.execute("PRAGMA foreign_keys = ON")
 
-        # Une seule transaction pour toutes les corrections.
+        # Работа с постоянным хранилищем SQLite и согласованностью данных.
         with connection:
             connection.execute("BEGIN IMMEDIATE")
 
-            # Détecter une incohérence éventuelle.
+            # Пояснение к реализации компонента.
             inconsistent = connection.execute("""
                 SELECT jobs.job_id
                 FROM jobs
@@ -61,12 +54,12 @@ def recover_lab4_pipeline(
 
             if inconsistent is not None:
                 raise RuntimeError(
-                    "Rapport présent pour une tâche "
-                    f"inachevée : {inconsistent[0]}"
+                    "Отчёт уже существует для задания "
+                    f"с незавершённым статусом: {inconsistent[0]}"
                 )
 
-            # Première opération :
-            # marquer les tentatives restées en cours.
+            # Пояснение к реализации компонента.
+            # Пояснение к реализации компонента.
             interrupted_attempts = connection.execute("""
                 UPDATE job_attempts
                 SET status = 'interrupted',
@@ -81,8 +74,8 @@ def recover_lab4_pipeline(
                   )
             """, (now,)).rowcount
 
-            # Deuxième opération :
-            # clôturer les tâches interrompues.
+            # Пояснение к реализации компонента.
+            # Восстановление состояния после прерывания.
             running = connection.execute("""
                 UPDATE jobs
                 SET status = 'failed',
@@ -94,8 +87,8 @@ def recover_lab4_pipeline(
                 INTERRUPTED_RUNNING,
             )).rowcount
 
-            # Troisième opération :
-            # clôturer les tâches jamais démarrées.
+            # Пояснение к реализации компонента.
+            # Управление заданиями и ограничением конкурентного выполнения.
             queued = connection.execute("""
                 UPDATE jobs
                 SET status = 'failed',

@@ -1,4 +1,4 @@
-"""Lab 3: meme contrat d'identifiants pour les deux repositories."""
+"""Пояснение к реализации компонента."""
 
 import tempfile
 import unittest

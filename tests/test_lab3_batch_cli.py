@@ -1,4 +1,4 @@
-"""Lab 3: lot de vingt jobs avec limitation 3/5 et echec non bloquant."""
+"""Управление заданиями и ограничением конкурентного выполнения."""
 
 import unittest
 

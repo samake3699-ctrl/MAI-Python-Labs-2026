@@ -46,15 +46,15 @@ class TestAnalysisJob(unittest.TestCase):
         job = new_job()
         job.transition(
             JobStatus.TIMED_OUT,
-            error="Délai dépassé",
+            error="Превышено время ожидания",
         ) if False else None
 
         job.transition(JobStatus.RUNNING)
         job.transition(
             JobStatus.TIMED_OUT,
-            error="Délai dépassé",
+            error="Превышено время ожидания",
         )
-        self.assertEqual(job.error, "Délai dépassé")
+        self.assertEqual(job.error, "Превышено время ожидания")
 
     def test_terminal_state_cannot_restart(self):
         job = new_job()

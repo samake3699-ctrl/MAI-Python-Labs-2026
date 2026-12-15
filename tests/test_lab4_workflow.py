@@ -1,5 +1,5 @@
 
-"""Tests du scenario complet du Lab 4."""
+"""Проверка корректности и ожидаемого поведения."""
 
 import tempfile
 import unittest
@@ -62,8 +62,8 @@ class TestLab4Workflow(unittest.TestCase):
 
         self.assertEqual(decisions.count(), 1)
 
-        # La vue etudiant ne doit pas
-        # contenir les champs internes.
+        # Представление студента не должно
+        # Пояснение к реализации компонента.
         student = result["student_view"]
 
         self.assertNotIn("teacher_id", student)

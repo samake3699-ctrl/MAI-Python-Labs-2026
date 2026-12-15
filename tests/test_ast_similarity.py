@@ -40,7 +40,7 @@ class TestASTSimilarity(unittest.TestCase):
     def test_invalid_python(self):
         with self.assertRaisesRegex(
             ValueError,
-            "Code Python invalide",
+            "Некорректный код Python",
         ):
             extract_ast_features("def test(:")
 

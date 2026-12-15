@@ -1,5 +1,5 @@
 
-"""Decisions humaines du professeur - Lab 4."""
+"""Пояснение к реализации компонента."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ ALLOWED_OUTCOMES = {
 
 @dataclass(frozen=True)
 class TeacherDecision:
-    """Decision prise par un professeur."""
+    """Пояснение к реализации компонента."""
 
     decision_id: str
     report_id: str
@@ -46,7 +46,7 @@ class TeacherDecision:
 
         if self.outcome not in ALLOWED_OUTCOMES:
             raise ValueError(
-                f"Decision inconnue : {self.outcome}"
+                f"Decision Неизвестная : {self.outcome}"
             )
 
         if (
@@ -54,7 +54,7 @@ class TeacherDecision:
             and not self.rationale.strip()
         ):
             raise ValueError(
-                "Une violation exige un motif non vide"
+                "Для нарушения требуется непустое обоснование"
             )
 
         if (
@@ -62,18 +62,18 @@ class TeacherDecision:
             or self.created_at.utcoffset() is None
         ):
             raise ValueError(
-                "created_at doit avoir un fuseau horaire"
+                "created_at должен содержать часовой пояс"
             )
 
 
 class SQLiteTeacherDecisionRepository:
-    """Conserver les decisions sans effacer l'historique."""
+    """Пояснение к реализации компонента."""
 
     def __init__(self, database_path: str | Path):
         self.path = Path(database_path)
 
-        # Dans notre Lab 3, le rapport est identifie
-        # par job_id dans analysis_reports.
+        # Формирование и сохранение результатов анализа.
+        # Управление заданиями и ограничением конкурентного выполнения.
         SQLiteReportRepository(self.path)
 
         with closing(self._connect()) as connection:
@@ -134,7 +134,7 @@ class SQLiteTeacherDecisionRepository:
         )
 
     def add(self, decision: TeacherDecision) -> None:
-        """Ajouter une decision sans remplacer les anciennes."""
+        """Пояснение к реализации компонента."""
 
         with closing(self._connect()) as connection:
             with connection:
@@ -161,7 +161,7 @@ class SQLiteTeacherDecisionRepository:
         self,
         decision_id: str,
     ) -> TeacherDecision | None:
-        """Retrouver une decision."""
+        """Пояснение к реализации компонента."""
 
         with closing(self._connect()) as connection:
             row = connection.execute("""
@@ -179,7 +179,7 @@ class SQLiteTeacherDecisionRepository:
         self,
         report_id: str,
     ) -> list[TeacherDecision]:
-        """Conserver et consulter toutes les decisions."""
+        """Пояснение к реализации компонента."""
 
         with closing(self._connect()) as connection:
             rows = connection.execute("""
@@ -195,7 +195,7 @@ class SQLiteTeacherDecisionRepository:
         ]
 
     def count(self) -> int:
-        """Compter les decisions enregistrees."""
+        """Пояснение к реализации компонента."""
 
         with closing(self._connect()) as connection:
             return connection.execute("""

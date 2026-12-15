@@ -1,5 +1,5 @@
 
-"""CLI de diagnostic, recuperation et decisions du Lab 4."""
+"""Пояснение к реализации компонента."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ def main(argv: list[str] | None = None) -> int:
         required=True,
     )
 
-    # Commandes du Lab 4 - Partie A
+    # Пояснение к реализации компонента.
 
     status_cmd = commands.add_parser("status")
     status_cmd.add_argument("job_id")
@@ -58,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
     )
 
-    # Commandes du Lab 4 - Partie B
+    # Пояснение к реализации компонента.
 
     teacher_cmd = commands.add_parser("teacher-decide")
 
@@ -91,7 +91,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "recover":
         if not args.confirm_no_workers:
             print(
-                "Confirmer l'absence de workers actifs.",
+                "Подтвердите отсутствие активных workers.",
                 file=sys.stderr,
             )
             return 2
@@ -141,7 +141,7 @@ def main(argv: list[str] | None = None) -> int:
         reports = SQLiteReportRepository(args.db)
 
         if reports.get(args.report_id) is None:
-            print("Rapport introuvable", file=sys.stderr)
+            print("Отчёт не найден", file=sys.stderr)
             return 2
 
         try:
@@ -178,7 +178,7 @@ def main(argv: list[str] | None = None) -> int:
         reports = SQLiteReportRepository(args.db)
 
         if reports.get(args.report_id) is None:
-            print("Rapport introuvable", file=sys.stderr)
+            print("Отчёт не найден", file=sys.stderr)
             return 2
 
         repository = SQLiteTeacherDecisionRepository(
@@ -202,7 +202,7 @@ def main(argv: list[str] | None = None) -> int:
         ]
 
     else:
-        parser.error("Commande inconnue")
+        parser.error("Commande Неизвестная")
 
     print(
         json.dumps(

@@ -1,5 +1,5 @@
 
-"""Tests de la CLI des professeurs - Lab 4."""
+"""Проверка корректности и ожидаемого поведения."""
 
 import io
 import json
@@ -141,7 +141,7 @@ class TestLab4TeacherCLI(unittest.TestCase):
     def test_violation_with_rationale_accepted(self):
         code, result, error = self.create_decision(
             outcome="policy_violation",
-            rationale="Motif confirme par le professeur",
+            rationale="Причина подтверждена преподавателем",
         )
 
         self.assertEqual(code, 0)
@@ -165,7 +165,7 @@ class TestLab4TeacherCLI(unittest.TestCase):
 
         self.assertEqual(code, 2)
         self.assertIsNone(result)
-        self.assertIn("Rapport introuvable", error)
+        self.assertIn("Отчёт не найден", error)
 
     def test_duplicate_decision_rejected(self):
         self.create_decision("decision-001")

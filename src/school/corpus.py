@@ -1,4 +1,4 @@
-"""Corpus synthétique reproductible du laboratoire 2."""
+"""Пояснение к реализации компонента."""
 import ast
 import json
 from itertools import combinations
@@ -34,7 +34,7 @@ def write_jsonl(path: Path, records: list[dict]) -> None:
 
 
 def generate_corpus(directory: str | Path) -> None:
-    """Créer 30 soumissions, 30 provenances et 40 paires annotées."""
+    """Пояснение к реализации компонента."""
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     submissions = []
@@ -49,13 +49,13 @@ def generate_corpus(directory: str | Path) -> None:
         variations = (
             ("original", original),
             ("renamed", original.replace("value", "item").replace("result", "answer")),
-            ("formatted", "# Mise en forme differente\n" + original.replace(" = ", "=")),
+            ("formatted", "# Другое форматирование\n" + original.replace(" = ", "=")),
         )
 
         for variant, (kind, solution) in enumerate(variations):
             submission_id = f"lab2-{family:02d}-{variant}"
             code = (TEMPLATE + "\n" if has_template else "") + solution
-            ast.parse(code)  # Vérifie la syntaxe sans exécuter le code.
+            ast.parse(code)  # Проверка корректности и ожидаемого поведения.
             submissions.append({
                 "schema_version": 1,
                 "submission_id": submission_id,
@@ -113,4 +113,4 @@ def generate_corpus(directory: str | Path) -> None:
 
 if __name__ == "__main__":
     generate_corpus(Path("data") / "lab2")
-    print("Corpus généré : 30 soumissions, 30 provenances, 40 paires.")
+    print("Корпус создан: 30 работ, 30 записей происхождения, 40 пар.")

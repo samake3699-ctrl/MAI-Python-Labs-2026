@@ -1,5 +1,5 @@
 
-"""Tests des délais d'attente du TP3."""
+"""Управление временем выполнения и остановкой операций."""
 
 import threading
 import unittest
@@ -51,7 +51,7 @@ class TestExecutorTimeout(unittest.TestCase):
                 with self.assertRaises(TimeoutError):
                     executor.wait("job-2", 0.01)
 
-                # Le timeout d'attente n'arrête pas le thread.
+                # Управление временем выполнения и остановкой операций.
                 self.assertEqual(
                     job.status, JobStatus.RUNNING
                 )

@@ -1,5 +1,5 @@
 
-"""Tests SQLite des soumissions du Lab 3."""
+"""Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
 import tempfile
 import unittest
@@ -98,7 +98,7 @@ class TestSQLiteSubmissions(unittest.TestCase):
 
         altered = replace(
             original,
-            code="print('Modifié')",
+            code="print('Изменено')",
         )
 
         self.assertEqual(

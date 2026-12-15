@@ -1,5 +1,5 @@
 
-"""Test d'intégration : retries et historique SQLite."""
+"""Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
 import tempfile
 import unittest
@@ -70,7 +70,7 @@ class TestRetryAttemptHistory(unittest.TestCase):
                     JobStatus.SUCCEEDED,
                 )
 
-            # Nouvelle connexion SQLite après fermeture du service
+            # Работа с постоянным хранилищем SQLite и согласованностью данных.
             attempts_repo = SQLiteAttemptRepository(db_path)
             reports_repo = SQLiteReportRepository(db_path)
 

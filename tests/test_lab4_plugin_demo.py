@@ -1,5 +1,5 @@
 
-"""Tests du plugin défaillant et des diagnostics Lab 4."""
+"""Проверка корректности и ожидаемого поведения."""
 
 import json
 import tempfile
@@ -52,7 +52,7 @@ class TestLab4PluginDemo(unittest.TestCase):
 
         self.assertEqual(reports.count(), 1)
 
-        # Une erreur permanente ne doit pas
+        # Постоянная ошибка не должна
         # provoquer plusieurs tentatives.
         self.assertEqual(
             result["failed_plugin_calls"], 1

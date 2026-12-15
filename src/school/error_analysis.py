@@ -1,5 +1,5 @@
 
-"""Analyser les erreurs des méthodes Token et AST."""
+"""Проверка ошибок и обработка исключений."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ def categorize(
     method: str,
     threshold: float,
 ) -> str:
-    """Identifier VP, VN, FP, FN ou indéterminé."""
+    """Пояснение к реализации компонента."""
 
     if not 0 <= threshold <= 1:
         raise ValueError("Seuil invalide")
@@ -45,31 +45,31 @@ def categorize(
 
 
 def explain_case(category: str, template_only: bool) -> str:
-    """Expliquer une erreur sans conclure à un plagiat."""
+    """Проверка ошибок и обработка исключений."""
 
     if category == "faux_positif" and template_only:
         return (
-            "Les deux solutions partagent un modèle autorisé. "
-            "Cette ressemblance ne prouve pas un plagiat."
+            "Оба решения используют разрешённый шаблон. "
+            "Такое сходство не доказывает плагиат."
         )
 
     if category == "faux_positif":
         return (
-            "Deux solutions indépendantes peuvent avoir "
-            "des structures communes."
+            "Два независимых решения могут иметь "
+            "общие структурные элементы."
         )
 
     if category == "faux_negatif":
         return (
-            "La similarité n'a pas été détectée. "
-            "Vérifier les transformations et le seuil."
+            "Сходство не обнаружено. "
+            "Проверьте преобразования и порог."
         )
 
-    return "Examiner les informations disponibles."
+    return "Изучите имеющуюся информацию."
 
 
 def analyze_errors(directory: str | Path) -> dict:
-    """Analyser les erreurs sur le corpus du Lab 2."""
+    """Проверка ошибок и обработка исключений."""
 
     report = build_report(directory)
     pairs = load_scored_pairs(directory)
@@ -131,7 +131,7 @@ def analyze_errors(directory: str | Path) -> dict:
 
             summary[method][split] = counters
 
-    # Priorité aux erreurs du jeu d'évaluation.
+    # Проверка ошибок и обработка исключений.
     results.sort(
         key=lambda item: (
             item["split"] != "evaluation",
@@ -146,25 +146,25 @@ def analyze_errors(directory: str | Path) -> dict:
         "errors": results,
         "case_studies": results[:4],
         "warning": (
-            "Les seuils ont été choisis sur tuning. "
-            "Seul le groupe evaluation fournit "
-            "une mesure indépendante. "
-            "Les alertes ne prouvent pas un plagiat."
+            "Пороги выбраны на выборке tuning. "
+            "Только выборка evaluation даёт "
+            "независимую оценку. "
+            "Сигналы сходства не доказывают плагиат."
         ),
     }
 
 
 def render_markdown(analysis: dict) -> str:
-    """Créer un rapport Markdown lisible."""
+    """Формирование и сохранение результатов анализа."""
 
     lines = [
-        "# Lab 2 - Analyse des erreurs",
+        "# Лабораторная работа № 2 — Анализ ошибок",
         "",
         analysis["warning"],
         "",
-        "## Résumé des classifications",
+        "## Сводка результатов классификации",
         "",
-        "| Méthode | Groupe | FP | FN |",
+        "| Метод | Выборка | FP | FN |",
         "|---|---|---:|---:|",
     ]
 
@@ -176,31 +176,31 @@ def render_markdown(analysis: dict) -> str:
                 f"{counts['faux_negatif']} |"
             )
 
-    lines.extend(["", "## Études de cas", ""])
+    lines.extend(["", "## Разбор примеров", ""])
 
     if not analysis["case_studies"]:
-        lines.append("Aucune erreur observée.")
+        lines.append("Ошибок не обнаружено.")
 
     for index, case in enumerate(
         analysis["case_studies"], start=1
     ):
 
         lines.extend([
-            f"### Cas {index}: {case['pair_id']}",
+            f"### Пример {index}: {case['pair_id']}",
             "",
-            f"- Méthode : {case['method']}",
-            f"- Groupe : {case['split']}",
-            f"- Erreur : {case['category']}",
-            f"- Score : {case['score']:.4f}",
-            f"- Seuil : {case['threshold']:.4f}",
-            f"- Explication : {case['explanation']}",
+            f"- Метод: {case['method']}",
+            f"- Выборка: {case['split']}",
+            f"- Ошибка: {case['category']}",
+            f"- Оценка: {case['score']:.4f}",
+            f"- Порог: {case['threshold']:.4f}",
+            f"- Пояснение: {case['explanation']}",
         ])
 
         evidence = case["evidence"]
 
         if evidence:
             lines.append(
-                "- Lignes concernées : "
+                "- Строки: "
                 f"{evidence['left_start']}-"
                 f"{evidence['left_end']} et "
                 f"{evidence['right_start']}-"
@@ -213,7 +213,7 @@ def render_markdown(analysis: dict) -> str:
 
 
 def main() -> None:
-    """Générer les rapports JSON et Markdown."""
+    """Формирование и сохранение результатов анализа."""
 
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -243,7 +243,7 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    print("Rapports enregistrés :")
+    print("Отчёты сохранены:")
     print(json_path)
     print(md_path)
 
@@ -256,7 +256,7 @@ def main() -> None:
             )
 
     print(
-        "Études de cas :",
+        "Разбор примеров:",
         len(analysis["case_studies"]),
     )
 

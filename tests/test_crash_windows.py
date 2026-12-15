@@ -1,5 +1,5 @@
 
-"""Lab 4 : tests des deux fenêtres d'interruption."""
+"""Проверка корректности и ожидаемого поведения."""
 
 import tempfile
 import unittest
@@ -13,7 +13,7 @@ from src.school.recovery import recover_interrupted_jobs
 
 
 class SimulatedCrash(RuntimeError):
-    """Interruption provoquée pour un test."""
+    """Проверка корректности и ожидаемого поведения."""
     pass
 
 
@@ -39,7 +39,7 @@ class TestCrashWindows(unittest.TestCase):
         return jobs, reports, job
 
     def test_crash_before_report_save(self):
-        """Crash après calcul, avant sauvegarde."""
+        """Восстановление состояния после прерывания."""
 
         with tempfile.TemporaryDirectory() as folder:
             database = Path(folder) / "crash1.sqlite3"
@@ -51,8 +51,8 @@ class TestCrashWindows(unittest.TestCase):
             def interrupted_operation():
                 result = {"score": 0.80}
 
-                # Le calcul est terminé.
-                # Le rapport n'a pas encore été sauvegardé.
+                # Пояснение к реализации компонента.
+                # Формирование и сохранение результатов анализа.
                 raise SimulatedCrash(
                     "Crash before report save"
                 )
@@ -85,7 +85,7 @@ class TestCrashWindows(unittest.TestCase):
             )
 
     def test_crash_after_save_before_confirmation(self):
-        """Crash après commit, avant confirmation."""
+        """Восстановление состояния после прерывания."""
 
         with tempfile.TemporaryDirectory() as folder:
             database = Path(folder) / "crash2.sqlite3"
@@ -97,16 +97,16 @@ class TestCrashWindows(unittest.TestCase):
             result = {"score": 0.90}
 
             def interrupted_operation():
-                # Sauvegarde atomique du rapport
-                # et du statut succeeded.
+                # Формирование и сохранение результатов анализа.
+                # Пояснение к реализации компонента.
                 reports.complete_success(
                     job.job_id,
                     result,
                 )
 
-                # Le rapport est enregistré,
-                # mais l'appelant n'a pas reçu
-                # de confirmation.
+                # Формирование и сохранение результатов анализа.
+                # Пояснение к реализации компонента.
+                # Пояснение к реализации компонента.
                 raise SimulatedCrash(
                     "Crash after commit"
                 )
@@ -123,7 +123,7 @@ class TestCrashWindows(unittest.TestCase):
                 JobStatus.SUCCEEDED,
             )
 
-            # Simuler le redémarrage.
+            # Восстановление состояния после прерывания.
             recovery = recover_interrupted_jobs(database)
 
             self.assertEqual(
@@ -139,8 +139,8 @@ class TestCrashWindows(unittest.TestCase):
                 0.90,
             )
 
-            # Une seconde sauvegarde ne doit pas
-            # créer un autre rapport final.
+            # Повторная запись не должна
+            # Формирование и сохранение результатов анализа.
             with self.assertRaises(ValueError):
                 reports.complete_success(
                     job.job_id,

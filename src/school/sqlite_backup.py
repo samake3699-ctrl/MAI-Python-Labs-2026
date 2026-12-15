@@ -13,7 +13,7 @@ from pathlib import Path
 
 
 def verify_database(database_path: str | Path) -> bool:
-    """Verifier l'integrite d'une base SQLite."""
+    """Проверить целостность базы SQLite."""
 
     path = Path(database_path)
 
@@ -29,7 +29,7 @@ def verify_database(database_path: str | Path) -> bool:
 
     if result is None or result[0] != "ok":
         raise ValueError(
-            "La base SQLite n'est pas integre"
+            "База SQLite повреждена"
         )
 
     return True
@@ -39,7 +39,7 @@ def _copy_database(
     source_path: str | Path,
     target_path: str | Path,
 ) -> Path:
-    """Creer une copie SQLite dans un nouveau fichier."""
+    """Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
     source = Path(source_path)
     target = Path(target_path)
@@ -83,7 +83,7 @@ def backup_sqlite(
     database_path: str | Path,
     backup_path: str | Path,
 ) -> Path:
-    """Creer une sauvegarde sans remplacer un fichier existant."""
+    """Пояснение к реализации компонента."""
 
     return _copy_database(
         database_path,
@@ -95,12 +95,7 @@ def restore_sqlite(
     backup_path: str | Path,
     database_path: str | Path,
 ) -> Path:
-    """
-    Restaurer dans un nouveau fichier SQLite.
-
-    Ne pas executer pendant qu'un worker utilise
-    la base de destination.
-    """
+    """Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
     return _copy_database(
         backup_path,
@@ -132,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command != "verify" and args.file is None:
-        parser.error("--file est obligatoire")
+        parser.error("Обязателен аргумент --file")
 
     try:
         if args.command == "backup":

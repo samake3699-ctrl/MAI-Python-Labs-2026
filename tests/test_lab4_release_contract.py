@@ -1,5 +1,5 @@
 
-"""Tests de preparation de la release 1.0."""
+"""Проверка корректности и ожидаемого поведения."""
 
 import json
 import tempfile

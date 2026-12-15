@@ -1,5 +1,5 @@
 
-"""Tests de récupération des tentatives interrompues (Lab 4)."""
+"""Восстановление состояния после прерывания."""
 
 import tempfile
 import unittest
@@ -41,7 +41,7 @@ class TestLab4Recovery(unittest.TestCase):
         return job
 
     def test_interrupted_running_attempt(self):
-        """Une tentative active est marquée interrompue."""
+        """Восстановление состояния после прерывания."""
 
         self.create_job("job-001")
 
@@ -67,11 +67,11 @@ class TestLab4Recovery(unittest.TestCase):
         )
 
     def test_previous_attempts_are_preserved(self):
-        """Les anciennes tentatives ne sont pas écrasées."""
+        """Пояснение к реализации компонента."""
 
         self.create_job("job-002")
 
-        # Première tentative : échec temporaire.
+        # Первая попытка: временная ошибка.
         self.attempts.start(
             "job-002", 1, "corr-002", "1.0"
         )
@@ -80,7 +80,7 @@ class TestLab4Recovery(unittest.TestCase):
             "job-002", 1, "failed", 50.0, "DB_BUSY"
         )
 
-        # Deuxième tentative : interruption.
+        # Вторая попытка: прерывание.
         self.attempts.start(
             "job-002", 2, "corr-002", "1.0"
         )
@@ -107,7 +107,7 @@ class TestLab4Recovery(unittest.TestCase):
         )
 
     def test_recovery_is_idempotent(self):
-        """Un deuxième redémarrage ne change plus l'historique."""
+        """Восстановление состояния после прерывания."""
 
         self.create_job("job-003", running=True)
         self.create_job("job-004", running=False)
@@ -126,7 +126,7 @@ class TestLab4Recovery(unittest.TestCase):
             "job-003"
         )
 
-        # Simuler un deuxième redémarrage.
+        # Восстановление состояния после прерывания.
         second = recover_lab4_pipeline(self.database)
 
         self.assertEqual(second["attempts_interrupted"], 0)

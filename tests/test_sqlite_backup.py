@@ -1,5 +1,5 @@
 
-"""Tests de sauvegarde et restauration SQLite - Lab 4."""
+"""Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
 import io
 import json
@@ -30,7 +30,7 @@ class TestSQLiteBackup(unittest.TestCase):
         self.backup = root / "backup.sqlite3"
         self.restored = root / "restored.sqlite3"
 
-        # Fermer explicitement SQLite apres la creation.
+        # Работа с постоянным хранилищем SQLite и согласованностью данных.
         with closing(sqlite3.connect(self.database)) as conn:
             with conn:
                 conn.execute("""
@@ -53,7 +53,7 @@ class TestSQLiteBackup(unittest.TestCase):
             verify_database(self.restored)
         )
 
-        # Fermer la connexion apres lecture.
+        # Пояснение к реализации компонента.
         with closing(sqlite3.connect(self.restored)) as conn:
             value = conn.execute(
                 "SELECT value FROM example"
@@ -70,8 +70,8 @@ class TestSQLiteBackup(unittest.TestCase):
     def test_restore_cannot_overwrite(self):
         backup_sqlite(self.database, self.backup)
 
-        # Creer un fichier destination existant.
-        # Pas besoin d'ouvrir une connexion SQLite.
+        # Пояснение к реализации компонента.
+        # Работа с постоянным хранилищем SQLite и согласованностью данных.
         self.restored.touch()
 
         with self.assertRaises(FileExistsError):

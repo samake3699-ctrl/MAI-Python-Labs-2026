@@ -1,5 +1,5 @@
 
-"""Tests des rapports et des transactions SQLite."""
+"""Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
 import sqlite3
 import tempfile

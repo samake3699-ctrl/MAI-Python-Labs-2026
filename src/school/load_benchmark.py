@@ -1,5 +1,5 @@
 
-"""Comparer un traitement séquentiel et concurrent avec SQLite."""
+"""Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ def run_batch(
     delay_seconds: float,
     fail_every: int,
 ) -> dict:
-    """Exécuter une charge synthétique avec une file bornée."""
+    """Управление заданиями и ограничением конкурентного выполнения."""
 
     if (
         jobs_count < 1
@@ -36,7 +36,7 @@ def run_batch(
         or delay_seconds < 0
         or fail_every < 0
     ):
-        raise ValueError("Paramètres de charge invalides")
+        raise ValueError("Некорректные параметры нагрузки")
 
     lock = threading.Lock()
 
@@ -50,7 +50,7 @@ def run_batch(
     backpressure_events = 0
 
     def analyze(index: int) -> dict:
-        """Simuler une analyse avec une attente I/O."""
+        """Управление временем выполнения и остановкой операций."""
 
         nonlocal active, max_active
 
@@ -66,7 +66,7 @@ def run_batch(
                 and (index + 1) % fail_every == 0
             ):
                 raise ValueError(
-                    f"Erreur simulée : tâche {index + 1}"
+                    f"Смоделированная ошибка: задание {index + 1}"
                 )
 
             return {
@@ -79,7 +79,7 @@ def run_batch(
                 active -= 1
 
     def collect_completed(done: set[Future]) -> None:
-        """Collecter les réussites et les erreurs attendues."""
+        """Проверка ошибок и обработка исключений."""
 
         nonlocal successes, failures
 
@@ -90,7 +90,7 @@ def run_batch(
 
             except ValueError as exc:
                 if not str(exc).startswith(
-                    "Erreur simulée"
+                    "Смоделированная ошибка"
                 ):
                     raise
 
@@ -137,8 +137,8 @@ def run_batch(
                     break
 
                 except QueueFullError:
-                    # Attendre brièvement que le
-                    # sémaphore soit libéré.
+                    # Пояснение к реализации компонента.
+                    # Пояснение к реализации компонента.
                     backpressure_events += 1
                     time.sleep(0.002)
 
@@ -158,12 +158,12 @@ def run_batch(
 
     if active != 0:
         raise AssertionError(
-            "Des analyses sont encore actives"
+            "Некоторые анализы ещё выполняются"
         )
 
     if not audit["consistent"]:
         raise AssertionError(
-            f"Base incohérente : {audit['problems']}"
+            f"Несогласованное состояние базы: {audit['problems']}"
         )
 
     if (
@@ -174,7 +174,7 @@ def run_batch(
         or audit["jobs"] != jobs_count
     ):
         raise AssertionError(
-            "Incohérence entre les résultats et SQLite"
+            "Результаты не согласуются с SQLite"
         )
 
     return {
@@ -203,7 +203,7 @@ def benchmark_delayed(
     repeats: int = 3,
     fail_every: int = 10,
 ) -> dict:
-    """Comparer les deux modes sur la même charge."""
+    """Измерение и сравнение производительности."""
 
     if (
         jobs_count < 1
@@ -214,7 +214,7 @@ def benchmark_delayed(
         or fail_every < 0
     ):
         raise ValueError(
-            "Paramètres de benchmark invalides"
+            "Некорректные параметры benchmark"
         )
 
     modes = (
@@ -252,7 +252,7 @@ def benchmark_delayed(
                     f"{name} {repetition}/{repeats} | "
                     f"{item['wall_seconds']:.3f} s | "
                     f"{item['throughput_jobs_per_second']:.1f} jobs/s | "
-                    f"{item['failed']} erreurs | "
+                    f"{item['failed']} ошибок | "
                     f"max={item['max_active_analyzers']}",
                     flush=True,
                 )
@@ -284,8 +284,8 @@ def benchmark_delayed(
 
     return {
         "workload": (
-            "Attente I/O simulée, erreurs déterministes "
-            "et stockage SQLite"
+            "Симуляция ожидания I/O, детерминированные ошибки "
+            "и хранение SQLite"
         ),
         "jobs": jobs_count,
         "delay_seconds": delay_seconds,
@@ -294,23 +294,23 @@ def benchmark_delayed(
         "queue_limit_threads": queue_limit,
         "results": rows,
         "note": (
-            "Ce test ne mesure pas les calculs CPU "
-            "ni le débit réseau réel."
+            "Этот тест не измеряет CPU-вычисления "
+            "или реальную сетевую производительность."
         ),
     }
 
 
 def render_markdown(report: dict) -> str:
-    """Construire le rapport comparatif."""
+    """Формирование и сохранение результатов анализа."""
 
     lines = [
-        "# Lab 3 - Performances séquentielles et threads",
+        "# Лабораторная работа № 3 — Последовательное и многопоточное выполнение",
         "",
-        f"Charge : {report['jobs']} tâches ; "
-        f"délai : {report['delay_seconds']} s ; "
-        f"répétitions : {report['repeats']}.",
+        f"Нагрузка: {report['jobs']} заданий; "
+        f"задержка: {report['delay_seconds']} s ; "
+        f"повторения: {report['repeats']}.",
         "",
-        "| Mode | Temps moyen (s) | Débit (jobs/s) | Erreurs |",
+        "| Режим | Среднее время (с) | Производительность (заданий/с) | Ошибки |",
         "|---|---:|---:|---:|",
     ]
 
@@ -324,11 +324,11 @@ def render_markdown(report: dict) -> str:
 
     lines += [
         "",
-        "Les deux modes utilisent la même charge synthétique.",
-        "Les temps incluent les opérations SQLite.",
-        "La limite de concurrence est mesurée.",
-        "Les erreurs sont simulées de manière déterministe.",
-        "La charge CPU sera étudiée séparément.",
+        "В обоих режимах используется одинаковая синтетическая нагрузка.",
+        "Время включает операции SQLite.",
+        "Проверено ограничение конкурентного выполнения.",
+        "Ошибки моделируются детерминированно.",
+        "CPU-нагрузка изучается отдельно.",
     ]
 
     return "\n".join(lines) + "\n"
@@ -385,7 +385,7 @@ def main() -> None:
     )
 
     print(
-        "Rapports enregistrés :",
+        "Отчёты сохранены:",
         args.output,
         "et",
         markdown_path,

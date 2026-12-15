@@ -1,5 +1,5 @@
 
-"""Historique persistant des tentatives d'analyse (Lab 4)."""
+"""Обработка и анализ учебных работ."""
 
 from __future__ import annotations
 
@@ -11,14 +11,14 @@ from pathlib import Path
 
 
 class SQLiteAttemptRepository:
-    """Conserver chaque tentative d'une tâche dans SQLite."""
+    """Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
     def __init__(self, database_path: str | Path):
         self.path = Path(database_path)
 
         if str(self.path) == ":memory:":
             raise ValueError(
-                "Utiliser un fichier SQLite persistant"
+                "Используйте постоянный файл SQLite"
             )
 
         self.path.parent.mkdir(
@@ -81,16 +81,16 @@ class SQLiteAttemptRepository:
         correlation_id: str,
         analyzer_version: str,
     ) -> None:
-        """Enregistrer le commencement d'une tentative."""
+        """Пояснение к реализации компонента."""
 
         if attempt_no < 1:
             raise ValueError(
-                "attempt_no doit être >= 1"
+                "attempt_no должен быть >= 1"
             )
 
         if not job_id or not correlation_id or not analyzer_version:
             raise ValueError(
-                "Identifiants et version obligatoires"
+                "идентификаторы et version obligatoires"
             )
 
         now = datetime.now(
@@ -125,7 +125,7 @@ class SQLiteAttemptRepository:
         duration_ms: float,
         error_code: str | None = None,
     ) -> None:
-        """Terminer une tentative sans effacer son historique."""
+        """Пояснение к реализации компонента."""
 
         allowed = {
             "succeeded",
@@ -140,12 +140,12 @@ class SQLiteAttemptRepository:
 
         if duration_ms < 0:
             raise ValueError(
-                "duration_ms doit être positif ou nul"
+                "duration_ms должен быть неотрицательным"
             )
 
         if status == "succeeded" and error_code is not None:
             raise ValueError(
-                "Une tentative réussie ne doit pas avoir d'erreur"
+                "Успешная попытка не должна содержать ошибку"
             )
 
         now = datetime.now(
@@ -174,11 +174,11 @@ class SQLiteAttemptRepository:
 
                 if cursor.rowcount != 1:
                     raise ValueError(
-                        "Tentative introuvable ou déjà terminée"
+                        "Попытка не найдена или уже завершена"
                     )
 
     def list_for_job(self, job_id: str) -> list[dict]:
-        """Retrouver toutes les tentatives d'une tâche."""
+        """Управление заданиями и ограничением конкурентного выполнения."""
 
         with closing(self._connect()) as connection:
             rows = connection.execute("""
@@ -194,7 +194,7 @@ class SQLiteAttemptRepository:
         ]
 
     def count_for_job(self, job_id: str) -> int:
-        """Compter les tentatives d'une tâche."""
+        """Управление заданиями и ограничением конкурентного выполнения."""
 
         with closing(self._connect()) as connection:
             return connection.execute("""

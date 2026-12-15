@@ -1,4 +1,4 @@
-"""Tests du réglage des seuils et des métriques du Lab 2."""
+"""Проверка корректности и ожидаемого поведения."""
 import json
 import tempfile
 import unittest
@@ -64,7 +64,7 @@ class TestMetrics(unittest.TestCase):
             pair("t3", False, .5),
         ]
         self.assertEqual(choose_threshold(tuning, "token"), .8)
-        # Les scores d'une future évaluation ne sont jamais passés à choose_threshold.
+        # Пояснение к реализации компонента.
 
     def test_select_threshold_requires_defined_scores(self):
         with self.assertRaises(ValueError):
@@ -100,7 +100,7 @@ class TestEndToEndEvaluation(unittest.TestCase):
         records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
         records[-1]["family_id"] = "family-00"
         path.write_text("\n".join(json.dumps(x) for x in records) + "\n", encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "Fuite de familles"):
+        with self.assertRaisesRegex(ValueError, "Пересечение семейств"):
             load_scored_pairs(self.path)
 
     def test_missing_submission_rejected(self):
@@ -108,7 +108,7 @@ class TestEndToEndEvaluation(unittest.TestCase):
         records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
         records[0]["right_id"] = "unknown-submission"
         path.write_text("\n".join(json.dumps(x) for x in records) + "\n", encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "Soumission inconnue"):
+        with self.assertRaisesRegex(ValueError, "Неизвестная работа"):
             load_scored_pairs(self.path)
 
 

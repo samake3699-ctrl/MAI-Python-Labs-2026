@@ -1,25 +1,25 @@
-# Environnement virtuel Python
+# Виртуальное окружение Python
 .venv/
 venv/
 
-# Fichiers temporaires Python
+# Временные файлы Python
 __pycache__/
 *.pyc
 *.pyo
 
-# Métadonnées générées lors de l'installation
+# Метаданные сборки и установки
 *.egg-info/
 build/
 dist/
 
-# Cache des tests
+# Кеш тестов
 .pytest_cache/
 .coverage
 
-# Fichiers locaux de l'éditeur
+# Локальные настройки редактора
 .vscode/
 
-# Fichiers système
+# Системные файлы
 .DS_Store
 Thumbs.db
 

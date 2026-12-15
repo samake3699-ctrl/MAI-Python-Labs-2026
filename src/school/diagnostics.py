@@ -1,5 +1,5 @@
 
-"""Journaux structurés et diagnostic du Lab 4."""
+"""Пояснение к реализации компонента."""
 
 from __future__ import annotations
 
@@ -24,13 +24,13 @@ JOB_STATUSES = (
 
 
 def safe_error_code(value: str | None) -> str | None:
-    """Éviter de publier des messages ou secrets dans les logs."""
+    """Пояснение к реализации компонента."""
 
     if value is None:
         return None
 
-    # N'autoriser que des codes symboliques connus, jamais du texte libre.
-    # Une expression reguliere seule pourrait laisser passer un token secret.
+    # Пояснение к реализации компонента.
+    # Сравнение программ с использованием признаков кода.
     allowed = {
         "DB_BUSY", "SQLITE_BUSY", "DATABASE_UNAVAILABLE",
         "INVALID_SCHEMA", "PLUGIN_INVALID_DATA",
@@ -44,11 +44,7 @@ def safe_error_code(value: str | None) -> str | None:
 
 
 def safe_job_error(error: BaseException) -> str:
-    """Code stable sans texte libre d'exception ni secret utilisateur.
-
-    La cause originale reste disponible dans l'exception transmise au
-    programme appelant; elle n'est pas persistee dans jobs.error.
-    """
+    """Проверка ошибок и обработка исключений."""
     if isinstance(error, AnalysisFailure):
         return safe_error_code(error.error_code) or "ANALYSIS_FAILED"
     if isinstance(error, TimeoutError):
@@ -63,7 +59,7 @@ def safe_job_error(error: BaseException) -> str:
 def collect_diagnostics(
     database_path: str | Path,
 ) -> dict:
-    """Lire les états et tentatives enregistrés dans SQLite."""
+    """Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
     path = Path(database_path)
 
@@ -167,7 +163,7 @@ def export_diagnostics(
     database_path: str | Path,
     output_directory: str | Path,
 ) -> dict:
-    """Exporter le résumé JSON et le journal JSONL."""
+    """Формирование и сохранение результатов анализа."""
 
     report = collect_diagnostics(database_path)
 

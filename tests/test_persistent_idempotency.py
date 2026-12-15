@@ -1,5 +1,5 @@
 
-"""Tests de l'intégration idempotence + exécuteur + SQLite."""
+"""Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
 import tempfile
 import threading
@@ -111,7 +111,7 @@ class TestPersistentIdempotency(unittest.TestCase):
         def slow():
             started.set()
             if not release.wait(5):
-                raise TimeoutError("Test bloqué")
+                raise TimeoutError("Тест заблокирован")
             return {"ok": True}
 
         with PersistentAnalysisService(

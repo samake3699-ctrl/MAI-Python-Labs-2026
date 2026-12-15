@@ -1,5 +1,5 @@
 
-"""Tests de l'exécuteur concurrent."""
+"""Проверка корректности и ожидаемого поведения."""
 
 import threading
 import unittest
@@ -78,7 +78,7 @@ class TestBoundedJobExecutor(unittest.TestCase):
             started.set()
 
             if not release.wait(timeout=5):
-                raise TimeoutError("Test bloqué")
+                raise TimeoutError("Тест заблокирован")
 
             return "done"
 
@@ -139,7 +139,7 @@ class TestBoundedJobExecutor(unittest.TestCase):
 
             try:
                 if not gate.wait(timeout=5):
-                    raise TimeoutError("Test bloqué")
+                    raise TimeoutError("Тест заблокирован")
 
                 return 1
 
@@ -204,7 +204,7 @@ class TestBoundedJobExecutor(unittest.TestCase):
                 )
 
                 with self.assertRaisesRegex(
-                    ValueError, "déjà utilisé"
+                    ValueError, "уже использован"
                 ):
                     executor.submit(
                         make_job(1), lambda: 1

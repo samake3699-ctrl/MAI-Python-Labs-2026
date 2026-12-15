@@ -1,5 +1,5 @@
 
-"""Exécution concurrente, persistance SQLite et retries (Labs 3 et 4)."""
+"""Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ from .diagnostics import safe_error_code, safe_job_error
 
 
 class PersistentAnalysisService:
-    """Exécuter les analyses avec stockage SQLite."""
+    """Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
     def __init__(
         self,
@@ -46,7 +46,7 @@ class PersistentAnalysisService:
 
         self.path = Path(database_path)
 
-        # Dépôts SQLite
+        # Работа с постоянным хранилищем SQLite и согласованностью данных.
         self.jobs = SQLiteJobRepository(self.path)
         self.reports = SQLiteReportRepository(self.path)
         self.attempts = SQLiteAttemptRepository(self.path)
@@ -64,7 +64,7 @@ class PersistentAnalysisService:
             str, Future[dict]
         ] = {}
 
-        # Politique des nouvelles tentatives
+        # Пояснение к реализации компонента.
         self.retry_policy = (
             retry_policy
             if retry_policy is not None
@@ -81,12 +81,12 @@ class PersistentAnalysisService:
         job: AnalysisJob,
         analyzer: Callable[[], dict],
     ) -> Future[dict]:
-        """Exécuter une tâche et enregistrer ses tentatives."""
+        """Управление заданиями и ограничением конкурентного выполнения."""
 
         def run() -> dict:
 
             try:
-                # Démarrage de la tâche principale
+                # Управление заданиями и ограничением конкурентного выполнения.
                 self.jobs.update_status(job)
 
                 attempt_count = 0
@@ -97,12 +97,12 @@ class PersistentAnalysisService:
                     attempt_count += 1
                     attempt_no = attempt_count
 
-                    # Identifiant de corrélation simple :
-                    # toutes les tentatives partagent le job_id.
+                    # Пояснение к реализации компонента.
+                    # Управление заданиями и ограничением конкурентного выполнения.
                     correlation_id = job.job_id
 
-                    # La version réelle sera fournie
-                    # par la configuration des analyseurs.
+                    # Пояснение к реализации компонента.
+                    # Обработка и анализ учебных работ.
                     actual_version = getattr(analyzer, "analyzer_version", None)
                     analyzer_version = (
                         actual_version
@@ -110,7 +110,7 @@ class PersistentAnalysisService:
                         else "unknown"
                     )
 
-                    # Enregistrer le début de la tentative.
+                    # Пояснение к реализации компонента.
                     self.attempts.start(
                         job_id=job.job_id,
                         attempt_no=attempt_no,
@@ -121,7 +121,7 @@ class PersistentAnalysisService:
                     start_time = time.perf_counter()
 
                     try:
-                        # Exécution réelle de l'analyseur
+                        # Обработка и анализ учебных работ.
                         result = analyzer()
 
                     except Exception as exc:
@@ -134,7 +134,7 @@ class PersistentAnalysisService:
                         else:
                             error_code = type(exc).__name__
 
-                        # Conserver la tentative échouée.
+                        # Пояснение к реализации компонента.
                         self.attempts.finish(
                             job_id=job.job_id,
                             attempt_no=attempt_no,
@@ -150,7 +150,7 @@ class PersistentAnalysisService:
                             time.perf_counter() - start_time
                         ) * 1000
 
-                        # Conserver la tentative réussie.
+                        # Пояснение к реализации компонента.
                         self.attempts.finish(
                             job_id=job.job_id,
                             attempt_no=attempt_no,
@@ -160,16 +160,16 @@ class PersistentAnalysisService:
 
                         return result
 
-                # Le retry_runner appelle tracked_analyzer.
-                # Chaque tentative est enregistrée séparément.
+                # Обработка и анализ учебных работ.
+                # Пояснение к реализации компонента.
                 result = execute_with_retry(
                     operation=tracked_analyzer,
                     policy=self.retry_policy,
                 )
 
-                # Enregistrer le rapport final.
-                # Cette opération ne fait pas partie
-                # des retries de calcul.
+                # Формирование и сохранение результатов анализа.
+                # Пояснение к реализации компонента.
+                # Пояснение к реализации компонента.
                 self.reports.complete_success(
                     job.job_id,
                     result,
@@ -199,11 +199,11 @@ class PersistentAnalysisService:
         job: AnalysisJob,
         analyzer: Callable[[], dict],
     ) -> Future[dict]:
-        """Soumettre une tâche sans clé d'idempotence."""
+        """Управление заданиями и ограничением конкурентного выполнения."""
 
         if job.status is not JobStatus.QUEUED:
             raise ValueError(
-                "La tâche doit être en attente (queued)"
+                "Задание должно находиться в статусе queued"
             )
 
         self.jobs.add(job)
@@ -241,7 +241,7 @@ class PersistentAnalysisService:
         RegistrationResult,
         Future[dict] | None,
     ]:
-        """Empêcher la création de demandes identiques."""
+        """Пояснение к реализации компонента."""
 
         with self._idempotency_lock:
 
@@ -282,7 +282,7 @@ class PersistentAnalysisService:
             return registration, future
 
     def cancel(self, job_id: str) -> bool:
-        """Annuler une tâche en attente."""
+        """Управление временем выполнения и остановкой операций."""
 
         cancelled = self.executor.cancel(job_id)
 
@@ -293,7 +293,7 @@ class PersistentAnalysisService:
 
         if saved is None:
             raise RuntimeError(
-                f"Tâche annulée mais absente de SQLite : {job_id}"
+                f"Задание отменено, но отсутствует в SQLite: {job_id}"
             )
 
         saved.transition(JobStatus.CANCELLED)
@@ -303,7 +303,7 @@ class PersistentAnalysisService:
         return True
 
     def shutdown(self) -> None:
-        """Arrêter proprement les workers."""
+        """Управление временем выполнения и остановкой операций."""
         self.executor.shutdown(wait=True)
 
     def __enter__(self) -> PersistentAnalysisService:
@@ -319,7 +319,7 @@ class PersistentAnalysisService:
 
 
 def main() -> None:
-    """Démonstration du pipeline SQLite."""
+    """Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
     parser = argparse.ArgumentParser()
 
@@ -357,21 +357,21 @@ def main() -> None:
 
             future.result(timeout=10)
 
-            print("Analyse exécutée et sauvegardée")
+            print("Анализ выполнен и сохранён")
 
         else:
-            print("Analyse retrouvée après redémarrage")
+            print("Анализ найден после перезапуска")
 
         saved = service.jobs.get(job_id)
         report = service.reports.get(job_id)
 
         print(
-            "Statut enregistré :",
+            "Статус сохранён:",
             saved.status.value,
         )
 
         print(
-            "Rapport enregistré :",
+            "Отчёт сохранён:",
             report["result"] if report else None,
         )
 

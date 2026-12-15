@@ -1,4 +1,4 @@
-"""Lab 1 - decorateur type, avec preservation des metadonnees."""
+"""Пояснение к реализации компонента."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ R = TypeVar("R")
 def measure_time(
     recorder: Callable[[str, float], None],
 ) -> Callable[[Callable[P, R]], Callable[P, R]]:
-    """Mesurer une fonction sans changer son interface ou son resultat."""
+    """Измерение и сравнение производительности."""
 
     def decorate(function: Callable[P, R]) -> Callable[P, R]:
         @wraps(function)

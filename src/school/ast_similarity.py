@@ -2,7 +2,7 @@ import ast
 
 
 class IdentifierNormalizer(ast.NodeTransformer):
-    """Remplacer les identifiants de façon cohérente."""
+    """Пояснение к реализации компонента."""
 
     def __init__(self):
         self.names = {}
@@ -39,14 +39,14 @@ class IdentifierNormalizer(ast.NodeTransformer):
 
 
 def extract_ast_features(code: str) -> set[str]:
-    """Extraire les représentations des sous-arbres AST."""
+    """Сравнение программ с использованием признаков кода."""
 
     try:
         tree = ast.parse(code)
 
     except SyntaxError as error:
         raise ValueError(
-            f"Code Python invalide à la ligne {error.lineno}: "
+            f"Некорректный код Python в строке {error.lineno}: "
             f"{error.msg}"
         ) from error
 
@@ -67,7 +67,7 @@ def compare_ast_code(
     code_a: str,
     code_b: str,
 ) -> float | None:
-    """Comparer deux programmes à partir de leurs structures AST."""
+    """Сравнение программ с использованием признаков кода."""
 
     features_a = extract_ast_features(code_a)
     features_b = extract_ast_features(code_b)

@@ -8,7 +8,7 @@ from .validation import validate_submission
 
 
 def iter_jsonl_lines(path: str | Path) -> Iterator[tuple[int, str]]:
-    """Lire progressivement les lignes non vides d'un fichier JSONL."""
+    """Пояснение к реализации компонента."""
 
     with open(path, "r", encoding="utf-8") as file:
         for line_number, line in enumerate(file, start=1):
@@ -17,7 +17,7 @@ def iter_jsonl_lines(path: str | Path) -> Iterator[tuple[int, str]]:
 
 
 def iter_jsonl_records(path: str | Path) -> Iterator[tuple[int, object]]:
-    """Convertir progressivement les lignes JSONL en données Python."""
+    """Пояснение к реализации компонента."""
 
     for line_number, line in iter_jsonl_lines(path):
         data = json.loads(line)
@@ -26,7 +26,7 @@ def iter_jsonl_records(path: str | Path) -> Iterator[tuple[int, object]]:
 def iter_jsonl_results(
     path: str | Path,
 ) -> Iterator[tuple[int, dict[str, object] | None, str | None]]:
-    """Lire les objets JSONL et signaler les erreurs sans interrompre la lecture."""
+    """Проверка ошибок и обработка исключений."""
 
     for line_number, line in iter_jsonl_lines(path):
         try:
@@ -37,7 +37,7 @@ def iter_jsonl_results(
             continue
 
         if not isinstance(data, dict):
-            yield line_number, None, "La ligne doit contenir un objet JSON."
+            yield line_number, None, "Строка должна содержать объект JSON."
             continue
 
         yield line_number, data, None
@@ -45,7 +45,7 @@ def iter_jsonl_results(
 def iter_jsonl_results(
     path: str | Path,
 ) -> Iterator[tuple[int, dict[str, object] | None, str | None]]:
-    """Lire un fichier JSONL sans s'arrêter sur les lignes invalides."""
+    """Проверка ошибок и обработка исключений."""
 
     for line_number, line in iter_jsonl_lines(path):
         try:
@@ -56,7 +56,7 @@ def iter_jsonl_results(
             continue
 
         if not isinstance(data, dict):
-            yield line_number, None, "La ligne doit contenir un objet JSON."
+            yield line_number, None, "Строка должна содержать объект JSON."
             continue
 
         yield line_number, data, None
@@ -64,7 +64,7 @@ def iter_jsonl_results(
 def iter_validated_submissions(
     path: str | Path,
 ) -> Iterator[tuple[int, Submission | None, str | None]]:
-    """Lire et valider les soumissions une par une."""
+    """Обработка и анализ учебных работ."""
 
     for line_number, data, json_error in iter_jsonl_results(path):
 

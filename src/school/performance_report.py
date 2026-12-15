@@ -1,5 +1,5 @@
 
-"""Rapport des performances du Lab 2."""
+"""Формирование и сохранение результатов анализа."""
 
 import json
 import pstats
@@ -7,10 +7,10 @@ from pathlib import Path
 
 
 def calculate_gain(before: float, after: float) -> float:
-    """Calculer le pourcentage de temps économisé."""
+    """Пояснение к реализации компонента."""
 
     if before <= 0 or after < 0:
-        raise ValueError("Durées invalides")
+        raise ValueError("Некорректные длительности")
 
     return (before - after) / before * 100
 
@@ -20,7 +20,7 @@ def build_markdown(
     optimized: dict,
     profile_path: Path | None = None,
 ) -> str:
-    """Construire un rapport Markdown à partir des mesures."""
+    """Формирование и сохранение результатов анализа."""
 
     before_rows = {
         row["size"]: row
@@ -34,15 +34,15 @@ def build_markdown(
 
     if before_rows.keys() != after_rows.keys():
         raise ValueError(
-            "Les tailles des expériences ne correspondent pas"
+            "Размеры экспериментальных выборок не совпадают"
         )
 
     lines = [
-        "# Lab 2 - Rapport de performances",
+        "# Лабораторная работа № 2 — Отчёт о производительности",
         "",
-        "## Comparaison avant / après optimisation",
+        "## Сравнение до и после оптимизации",
         "",
-        "| Entrées | Avant (s) | Après (s) | Gain (%) |",
+        "| Записей | До (с) | После (с) | Сокращение времени (%) |",
         "|---:|---:|---:|---:|",
     ]
 
@@ -59,23 +59,23 @@ def build_markdown(
 
     lines.extend([
         "",
-        "## Méthodologie",
+        "## Методика измерений",
         "",
-        "- Trois répétitions par taille.",
-        "- Mesures réalisées sur 100, 1000 et 5000 entrées.",
-        "- Données synthétiques reproductibles.",
-        "- Comparaison avec une référence fixe.",
-        "- Lecture JSONL progressive.",
-        "- Temps mesuré avec time.perf_counter().",
-        "- Allocations Python suivies avec tracemalloc.",
-        "- Génération des données exclue du chronométrage.",
+        "- Для каждого размера выполнено три повторения.",
+        "- Измерения выполнены для 100, 1000 и 5000 записей.",
+        "- Использованы воспроизводимые синтетические данные.",
+        "- Сравнение проводилось с фиксированным эталоном.",
+        "- Применялось потоковое чтение JSONL.",
+        "- Время измерялось с помощью time.perf_counter().",
+        "- Выделение памяти Python отслеживалось с помощью tracemalloc.",
+        "- Генерация данных не включалась во время измерения.",
         "",
-        "## Optimisation",
+        "## Оптимизация",
         "",
-        "Les caractéristiques Token et AST de la référence "
-        "sont calculées une seule fois par exécution.",
+        "Признаки Token и AST эталона "
+        "вычисляются один раз за запуск.",
         "",
-        "## Analyse cProfile",
+        "## Анализ cProfile",
         "",
     ])
 
@@ -108,23 +108,23 @@ def build_markdown(
 
             lines.append(
                 f"- `{key[2]}` : {calls} appels, "
-                f"{cumulative:.3f} s cumulées."
+                f"{cumulative:.3f} с накопленного времени."
             )
 
     else:
         lines.append(
-            "Aucun fichier de profilage disponible."
+            "Файл профилирования отсутствует."
         )
 
     lines.extend([
         "",
-        "## Limites",
+        "## Ограничения",
         "",
-        "- Le jeu de données est synthétique.",
-        "- Les mesures ne couvrent pas toutes les paires.",
-        "- tracemalloc ne mesure pas toute la RAM Windows.",
-        "- Les temps cumulés cProfile se chevauchent.",
-        "- Une similarité élevée ne prouve pas un plagiat.",
+        "- Набор данных является синтетическим.",
+        "- Измерения не охватывают все пары.",
+        "- tracemalloc не измеряет всю оперативную память Windows.",
+        "- Накопленное время cProfile может пересекаться.",
+        "- Высокое сходство не доказывает плагиат.",
         "",
     ])
 
@@ -154,7 +154,7 @@ def main() -> None:
 
     output.write_text(markdown, encoding="utf-8")
 
-    print(f"Rapport enregistré : {output}")
+    print(f"Отчёт сохранён: {output}")
     print(markdown)
 
 

@@ -1,8 +1,4 @@
-﻿"""Ã‰valuation reproductible des mÃ©thodes Token et AST (Lab 2, Ã©tape B).
-
-Les scores dÃ©clenchent une Ã©ventuelle revue humaine : ils ne prouvent jamais
-qu'un Ã©tudiant a commis une fraude. Aucun code soumis n'est exÃ©cutÃ© ici.
-"""
+"""Сравнение программ с использованием признаков кода."""
 from __future__ import annotations
 
 import argparse
@@ -34,7 +30,7 @@ class ScoredPair:
 
 
 def _jsonl_objects(path: Path) -> list[dict[str, object]]:
-    """Lire les mÃ©tadonnÃ©es JSONL et refuser les lignes malformÃ©es."""
+    """Пояснение к реализации компонента."""
     records: list[dict[str, object]] = []
     for line_number, record, error in iter_jsonl_results(path):
         if error is not None or record is None:
@@ -56,7 +52,7 @@ def load_scored_pairs(
         if error is not None or submission is None:
             raise ValueError(f"submissions.jsonl, ligne {line_number} : {error}")
         if submission.submission_id in submissions:
-            raise ValueError(f"Soumission rÃ©pÃ©tÃ©e : {submission.submission_id}")
+            raise ValueError(f"Soumission répétée : {submission.submission_id}")
         submissions[submission.submission_id] = submission
 
     provenance: dict[str, dict[str, object]] = {}
@@ -66,18 +62,18 @@ def load_scored_pairs(
         split = record.get("split")
         family = record.get("family_id")
         if not isinstance(submission_id, str) or submission_id not in submissions:
-            raise ValueError(f"Provenance inconnue : {submission_id}")
+            raise ValueError(f"Provenance Неизвестная : {submission_id}")
         if submission_id in provenance:
-            raise ValueError(f"Provenance rÃ©pÃ©tÃ©e : {submission_id}")
+            raise ValueError(f"Provenance répétée : {submission_id}")
         if split not in split_families or not isinstance(family, str) or not family:
-            raise ValueError(f"Provenance incorrecte pour {submission_id}")
+            raise ValueError(f"Некорректное происхождение для {submission_id}")
         provenance[submission_id] = record
         split_families[split].add(family)
 
     if len(provenance) != len(submissions):
-        raise ValueError("Certaines soumissions n'ont pas de provenance")
+        raise ValueError("У некоторых работ отсутствуют сведения о происхождении")
     if split_families["tuning"] & split_families["evaluation"]:
-        raise ValueError("Fuite de familles entre tuning et evaluation")
+        raise ValueError("Пересечение семейств entre tuning et evaluation")
 
     pairs: list[ScoredPair] = []
     seen_pairs: set[str] = set()
@@ -89,27 +85,27 @@ def load_scored_pairs(
         label = record.get("derivation_relation")
         template_only = record.get("template_only")
         if not isinstance(pair_id, str) or pair_id in seen_pairs:
-            raise ValueError(f"Identifiant de paire absent ou rÃ©pÃ©tÃ© : {pair_id}")
+            raise ValueError(f"Identifiant de paire absent ou répété : {pair_id}")
         seen_pairs.add(pair_id)
         if left_id not in submissions or right_id not in submissions:
-            raise ValueError(f"Soumission inconnue dans {pair_id}")
+            raise ValueError(f"Неизвестная работа в {pair_id}")
         if split not in split_families:
-            raise ValueError(f"Split inconnu dans {pair_id}")
+            raise ValueError(f"Неизвестная выборка в {pair_id}")
         if type(label) is not bool or type(template_only) is not bool:
-            raise ValueError(f"Annotations invalides pour {pair_id}")
+            raise ValueError(f"Некорректные метки для {pair_id}")
         left = submissions[left_id]
         right = submissions[right_id]
         if left.submission_id == right.submission_id or left.student_id == right.student_id:
-            raise ValueError(f"Self-match ou mÃªme Ã©tudiant : {pair_id}")
+            raise ValueError(f"Self-match ou même étudiant : {pair_id}")
         if left.assignment_id != right.assignment_id:
-            raise ValueError(f"Devoirs diffÃ©rents : {pair_id}")
+            raise ValueError(f"Devoirs différents : {pair_id}")
         if provenance[left_id]["split"] != split or provenance[right_id]["split"] != split:
-            raise ValueError(f"Paire traversant les splits : {pair_id}")
+            raise ValueError(f"Пара пересекает выборки: {pair_id}")
         if (
             provenance[left_id]["family_id"] != record.get("left_family_id")
             or provenance[right_id]["family_id"] != record.get("right_family_id")
         ):
-            raise ValueError(f"Famille incohÃ©rente : {pair_id}")
+            raise ValueError(f"Famille incohérente : {pair_id}")
 
         candidate = next(iter(iter_candidates(left, [right], active_templates)))
         pairs.append(
@@ -130,25 +126,20 @@ def load_scored_pairs(
 
 
 def get_score(pair: ScoredPair, method: Method) -> float | None:
-    """Choisir le score d'une mÃ©thode sans mÃ©langer les deux comparateurs."""
+    """Измерение и сравнение производительности."""
     if method == "token":
         return pair.token_score
     if method == "ast":
         return pair.ast_score
-    raise ValueError(f"MÃ©thode inconnue : {method}")
+    raise ValueError(f"Méthode Неизвестная : {method}")
 
 
 def confusion_metrics(
     pairs: list[ScoredPair], method: Method, threshold: float
 ) -> dict[str, int | float | list[list[int]]]:
-    """Ã‰valuer review_required sur les paires ayant un score dÃ©fini.
-
-    Matrice : lignes = rÃ©alitÃ© [nÃ©gatif, positif] ;
-              colonnes = signal [non, review_required].
-    Les scores None sont comptÃ©s sÃ©parÃ©ment comme indÃ©terminÃ©s.
-    """
+    """Пояснение к реализации компонента."""
     if not 0.0 <= threshold <= 1.0:
-        raise ValueError("Le seuil doit Ãªtre compris entre 0 et 1")
+        raise ValueError("Порог должен находиться в интервале от 0 до 1")
     tp = fp = tn = fn = undefined = 0
     for pair in pairs:
         score = get_score(pair, method)
@@ -186,14 +177,11 @@ def confusion_metrics(
 
 
 def choose_threshold(tuning_pairs: list[ScoredPair], method: Method) -> float:
-    """Choisir le meilleur seuil F1 uniquement sur le jeu tuning.
-
-    En cas d'Ã©galitÃ©, prÃ©fÃ©rer le plus grand seuil : signal plus prudent.
-    """
+    """Проверка параметров и конфигурации."""
     values = [get_score(pair, method) for pair in tuning_pairs]
     scores = [score for score in values if score is not None]
     if not scores:
-        raise ValueError(f"Aucun score pour le rÃ©glage de la mÃ©thode {method}")
+        raise ValueError(f"Нет оценок для настройки метода {method}")
     candidates = sorted(set(scores) | {0.0, 1.0})
     return max(
         candidates,
@@ -212,7 +200,7 @@ def build_report(
     tuning = [pair for pair in pairs if pair.split == "tuning"]
     evaluation = [pair for pair in pairs if pair.split == "evaluation"]
     if not tuning or not evaluation:
-        raise ValueError("Les splits tuning et evaluation doivent Ãªtre non vides")
+        raise ValueError("Выборки tuning и evaluation не должны быть пустыми")
 
     methods: dict[str, dict[str, object]] = {}
     for method in ("token", "ast"):
@@ -237,10 +225,10 @@ def build_report(
 
     return {
         "schema_version": 1,
-        "corpus": "synthÃ©tique pÃ©dagogique : rÃ©sultats non gÃ©nÃ©ralisables aux Ã©tudiants rÃ©els",
-        "task": "signaler une relation de dÃ©rivation pour revue humaine, pas prouver une fraude",
-        "threshold_rule": "maximiser F1 sur tuning ; Ã©galitÃ© -> seuil le plus Ã©levÃ©",
-        "evaluation_rule": "seuil fixÃ© avant l'Ã©valuation ; mÃ©triques sur scores dÃ©finis",
+        "corpus": "учебный синтетический корпус: результаты не обобщаются на реальные работы студентов",
+        "task": "выявлять потенциальную производность для ручной проверки, а не доказывать нарушение",
+        "threshold_rule": "максимизировать F1 на tuning; при равенстве выбрать наибольший порог",
+        "evaluation_rule": "порог зафиксирован до оценки; метрики рассчитаны для определённых оценок",
         "n_pairs": len(pairs),
         "n_tuning": len(tuning),
         "n_evaluation": len(evaluation),
@@ -250,23 +238,23 @@ def build_report(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Ã‰valuation de la similaritÃ© du Lab 2")
+    parser = argparse.ArgumentParser(description="Оценка сходства — лабораторная работа № 2")
     parser.add_argument("--data", type=Path, default=Path("data/lab2"))
     parser.add_argument("--output", type=Path, default=Path("data/lab2/evaluation_report.json"))
     args = parser.parse_args()
     report = build_report(args.data)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Rapport enregistrÃ© : {args.output}")
-    print(f"Paires : {report['n_pairs']} ; tuning : {report['n_tuning']} ; Ã©valuation : {report['n_evaluation']}")
+    print(f"Отчёт сохранён: {args.output}")
+    print(f"Пар: {report['n_pairs']} ; tuning : {report['n_tuning']} ; оценка: {report['n_evaluation']}")
     for method, result in report["methods"].items():
         summary = result["evaluation"]
         print(
-            f"{method.upper()} | seuil={result['threshold_from_tuning']:.4f} "
+            f"{method.upper()} | порог={result['threshold_from_tuning']:.4f} "
             f"| precision={summary['precision']:.3f} "
             f"| recall={summary['recall']:.3f} "
             f"| F1={summary['f1']:.3f} "
-            f"| indÃ©terminÃ©s={summary['undefined']}/{summary['total_pairs']}"
+            f"| indéterminés={summary['undefined']}/{summary['total_pairs']}"
         )
 
 

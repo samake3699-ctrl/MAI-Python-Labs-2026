@@ -1,5 +1,5 @@
 
-"""Lab 4 : démonstration d'un analyseur défaillant."""
+"""Обработка и анализ учебных работ."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from .retry_policy import RetryPolicy
 
 
 class FailingPlugin:
-    """Analyseur de démonstration qui échoue."""
+    """Обработка и анализ учебных работ."""
 
     analyzer_version = "1.0"
 
@@ -26,13 +26,13 @@ class FailingPlugin:
         self.calls += 1
 
         raise PermanentAnalysisError(
-            "Données invalides pour cet analyseur",
+            "Некорректные данные для этого анализатора",
             "PLUGIN_INVALID_DATA",
         )
 
 
 class WorkingPlugin:
-    """Analyseur de démonstration fonctionnel."""
+    """Обработка и анализ учебных работ."""
 
     analyzer_version = "1.0"
 
@@ -47,7 +47,7 @@ def run_plugin_demo(
     database_path: str | Path,
     output_directory: str | Path,
 ) -> dict:
-    """Exécuter deux analyses et exporter le diagnostic."""
+    """Формирование и сохранение результатов анализа."""
 
     unique_id = uuid4().hex[:12]
 
@@ -99,7 +99,7 @@ def run_plugin_demo(
             pass
         else:
             raise AssertionError(
-                "Le plugin devait produire une erreur"
+                "Плагин должен был завершиться ошибкой"
             )
 
         successful_result = healthy_future.result(
@@ -142,10 +142,10 @@ def main() -> None:
         args.out,
     )
 
-    print("Tache en echec :", result["failed_job_id"])
+    print("Задание с ошибкой:", result["failed_job_id"])
     print("Tache reussie :", result["successful_job_id"])
     print(
-        "Appels du plugin defaillant :",
+        "Вызовов неисправного плагина:",
         result["failed_plugin_calls"],
     )
     print("Diagnostic exporte vers :", args.out)

@@ -1,4 +1,4 @@
-"""Lab 1: preuve de connexion du troisieme analyseur au meme service."""
+"""Проверка корректности и ожидаемого поведения."""
 
 import unittest
 from dataclasses import replace

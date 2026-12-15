@@ -1,5 +1,5 @@
 
-"""Stockage permanent des tâches AnalysisJob avec SQLite."""
+"""Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
 from __future__ import annotations
 
@@ -13,14 +13,14 @@ from .jobs import AnalysisJob, JobStatus
 
 
 class SQLiteJobRepository:
-    """Enregistrer et retrouver les tâches après redémarrage."""
+    """Восстановление состояния после прерывания."""
 
     def __init__(self, database_path: str | Path):
         self.path = Path(database_path)
 
         if str(self.path) == ":memory:":
             raise ValueError(
-                "Utiliser un fichier SQLite pour cette étape"
+                "На этом этапе нужен файл SQLite"
             )
 
         self.path.parent.mkdir(
@@ -55,7 +55,7 @@ class SQLiteJobRepository:
         return connection
 
     def add(self, job: AnalysisJob) -> None:
-        """Ajouter une tâche sans écraser un ID existant."""
+        """Управление заданиями и ограничением конкурентного выполнения."""
 
         with closing(self._connect()) as connection:
             with connection:
@@ -95,7 +95,7 @@ class SQLiteJobRepository:
                 ))
 
     def update_status(self, job: AnalysisJob) -> None:
-        """Enregistrer le nouvel état de la tâche."""
+        """Управление заданиями и ограничением конкурентного выполнения."""
 
         with closing(self._connect()) as connection:
             with connection:
@@ -122,11 +122,11 @@ class SQLiteJobRepository:
 
                 if cursor.rowcount != 1:
                     raise KeyError(
-                        f"Tâche inconnue : {job.job_id}"
+                        f"Неизвестное задание: {job.job_id}"
                     )
 
     def get(self, job_id: str) -> AnalysisJob | None:
-        """Retrouver une tâche depuis la base."""
+        """Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
         with closing(self._connect()) as connection:
             row = connection.execute(
@@ -160,7 +160,7 @@ class SQLiteJobRepository:
         )
 
     def count(self) -> int:
-        """Compter les tâches enregistrées."""
+        """Управление заданиями и ограничением конкурентного выполнения."""
 
         with closing(self._connect()) as connection:
             return connection.execute(
@@ -192,19 +192,19 @@ def main() -> None:
                 config_hash="config-v1",
             )
         )
-        print("Nouvelle tâche enregistrée")
+        print("Новое задание сохранено")
     else:
-        print("Tâche retrouvée dans SQLite")
+        print("Задание найдено в SQLite")
 
     saved = repo.get("demo-job-001")
 
     print(
         f"ID : {saved.job_id} | "
-        f"état : {saved.status.value}"
+        f"состояние: {saved.status.value}"
     )
 
     print(
-        f"Nombre de tâches enregistrées : {repo.count()}"
+        f"Сохранено заданий: {repo.count()}"
     )
 
     print(f"Base SQLite : {args.db}")

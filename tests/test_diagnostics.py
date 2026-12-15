@@ -1,5 +1,5 @@
 
-"""Tests des journaux et diagnostics du Lab 4."""
+"""Проверка корректности и ожидаемого поведения."""
 
 import json
 import tempfile
@@ -43,7 +43,7 @@ class TestDiagnostics(unittest.TestCase):
         return job
 
     def test_empty_database(self):
-        """Une base vide donne un diagnostic vide."""
+        """Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
         report = collect_diagnostics(self.database)
         summary = report["summary"]
@@ -54,7 +54,7 @@ class TestDiagnostics(unittest.TestCase):
         self.assertEqual(report["events"], [])
 
     def test_statuses_and_retry_count(self):
-        """Compter les tâches, tentatives et retries."""
+        """Управление заданиями и ограничением конкурентного выполнения."""
 
         job = self.create_job("job-001")
         self.create_job("job-002")
@@ -100,7 +100,7 @@ class TestDiagnostics(unittest.TestCase):
         )
 
     def test_error_code_sanitization(self):
-        """Ne pas exporter de texte sensible dans les logs."""
+        """Формирование и сохранение результатов анализа."""
 
         self.assertEqual(
             safe_error_code("DB_BUSY"),
@@ -136,7 +136,7 @@ class TestDiagnostics(unittest.TestCase):
         )
 
     def test_export_json_and_jsonl(self):
-        """Vérifier les deux fichiers de diagnostic."""
+        """Проверка корректности и ожидаемого поведения."""
 
         self.create_job("job-export")
 
@@ -177,7 +177,7 @@ class TestDiagnostics(unittest.TestCase):
         self.assertEqual(event["duration_ms"], 25.0)
 
     def test_missing_database(self):
-        """Une base inexistante doit produire une erreur."""
+        """Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
         missing = (
             Path(self.temp_dir.name) / "missing.sqlite3"

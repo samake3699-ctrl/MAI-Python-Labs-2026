@@ -1,4 +1,4 @@
-"""Test des vraies deadlines coopératives distinctes du wait(timeout)."""
+"""Управление временем выполнения и остановкой операций."""
 
 import threading
 import unittest

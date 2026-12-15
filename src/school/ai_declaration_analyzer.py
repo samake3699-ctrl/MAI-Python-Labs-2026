@@ -1,4 +1,4 @@
-"""Lab 1 - analyse du caractere complet de la declaration IA (sans sanction)."""
+"""Обработка и анализ учебных работ."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from .models import Submission
 
 
 class AIDeclarationAnalyzer:
-    """Troisieme analyseur : ajouter au registre sans modifier le service."""
+    """Обработка и анализ учебных работ."""
 
     analyzer_id = "ai-declaration"
     analyzer_version = "1.0"

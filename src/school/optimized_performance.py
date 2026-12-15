@@ -1,5 +1,5 @@
 
-"""Optimisation du pipeline : référence Token/AST pré-calculée."""
+"""Сравнение программ с использованием признаков кода."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from .streaming import iter_validated_submissions
 
 
 def token_features(code: str) -> set[tuple[str, ...]]:
-    """Extraire les 3-grammes d'un programme."""
+    """Пояснение к реализации компонента."""
     return make_ngrams([
         token.value for token in extract_code_tokens(code)
     ])
@@ -30,7 +30,7 @@ def optimized_scores(
     reference_tokens: set[tuple[str, ...]],
     reference_ast: set[str],
 ) -> tuple[float | None, float | None]:
-    """Comparer avec une référence déjà analysée."""
+    """Измерение и сравнение производительности."""
 
     tokens = token_features(code)
     ast_nodes = extract_ast_features(code)
@@ -55,7 +55,7 @@ def measure_once_optimized(
     path: Path,
     reference_code: str,
 ) -> dict[str, float | int]:
-    """Mesurer le pipeline avec la référence en cache."""
+    """Измерение и сравнение производительности."""
 
     processed = 0
     undefined = 0
@@ -65,7 +65,7 @@ def measure_once_optimized(
     started = time.perf_counter()
 
     try:
-        # Calcul effectué une seule fois par exécution.
+        # Пояснение к реализации компонента.
         reference_tokens = token_features(reference_code)
         reference_ast = extract_ast_features(reference_code)
 
@@ -112,13 +112,13 @@ def benchmark_optimized(
     repeats: int = 3,
     seed: int = 42,
 ) -> dict:
-    """Mesurer les performances après optimisation."""
+    """Измерение и сравнение производительности."""
 
     if repeats < 1 or not sizes or any(
         size < 1 for size in sizes
     ):
         raise ValueError(
-            "Tailles et répétitions doivent être positives"
+            "Размеры и число повторений должны быть положительными"
         )
 
     rows = []
@@ -140,13 +140,13 @@ def benchmark_optimized(
 
                 if trial["processed"] != size:
                     raise AssertionError(
-                        "Nombre de soumissions incohérent"
+                        "Несогласованное количество работ"
                     )
 
                 trials.append(trial)
 
                 print(
-                    f"{size} entrées | essai {repeat}/{repeats} | "
+                    f"Количество записей: {size} | запуск {repeat}/{repeats} | "
                     f"{trial['wall_seconds']:.3f} s | "
                     f"{trial['peak_mib']:.2f} MiB",
                     flush=True,
@@ -171,8 +171,8 @@ def benchmark_optimized(
 
     return {
         "experiment": (
-            "Même charge que la baseline, "
-            "référence Token/AST pré-calculée"
+            "Та же нагрузка, что в baseline, "
+            "признаки эталона Token/AST вычислены заранее"
         ),
         "seed": seed,
         "repeats": repeats,
@@ -234,7 +234,7 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    print(f"Rapport enregistré : {args.output}")
+    print(f"Отчёт сохранён: {args.output}")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 
-"""CLI du Lab 3 : submit, analyze, status, report."""
+"""Пояснение к реализации компонента."""
 
 from __future__ import annotations
 
@@ -46,8 +46,8 @@ def run_command(args: argparse.Namespace) -> dict:
 
         if status == "conflict":
             raise ValueError(
-                "CONFLICT: submission_id déjà utilisé "
-                "pour un contenu différent"
+                "CONFLICT: submission_id уже использован "
+                "для другого содержимого"
             )
 
         return {
@@ -62,12 +62,12 @@ def run_command(args: argparse.Namespace) -> dict:
 
         if submission is None:
             raise ValueError(
-                f"Soumission inconnue : {args.submission_id}"
+                f"Неизвестная работа : {args.submission_id}"
             )
 
         if args.analyzer != "length":
             raise ValueError(
-                f"Analyseur inconnu : {args.analyzer}"
+                f"Неизвестный анализатор: {args.analyzer}"
             )
 
         job = AnalysisJob(
@@ -114,7 +114,7 @@ def run_command(args: argparse.Namespace) -> dict:
 
         if job is None:
             raise ValueError(
-                f"Tâche inconnue : {args.job_id}"
+                f"Неизвестное задание: {args.job_id}"
             )
 
         return {
@@ -132,7 +132,7 @@ def run_command(args: argparse.Namespace) -> dict:
 
         if report is None:
             raise ValueError(
-                f"Aucun rapport pour : {args.job_id}"
+                f"Отчёт отсутствует для: {args.job_id}"
             )
 
         return {
@@ -141,7 +141,7 @@ def run_command(args: argparse.Namespace) -> dict:
         }
 
     raise ValueError(
-        f"Commande inconnue : {args.command}"
+        f"Commande Неизвестная : {args.command}"
     )
 
 

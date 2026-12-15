@@ -1,5 +1,5 @@
 
-"""Stockage permanent des soumissions du Lab 1 dans SQLite."""
+"""Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
 from __future__ import annotations
 
@@ -17,14 +17,14 @@ from .validation import validate_submission
 
 
 class SQLiteSubmissionRepository:
-    """Conserver les soumissions sans modifier leur version initiale."""
+    """Обработка и анализ учебных работ."""
 
     def __init__(self, database_path: str | Path):
         self.path = Path(database_path)
 
         if str(self.path) == ":memory:":
             raise ValueError(
-                "Cette étape nécessite un fichier SQLite"
+                "Для этого этапа нужен файл SQLite"
             )
 
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -50,7 +50,7 @@ class SQLiteSubmissionRepository:
         return connection
 
     def add(self, submission: Submission) -> str:
-        """Accepter, reconnaître un doublon ou signaler un conflit."""
+        """Пояснение к реализации компонента."""
 
         errors = validate_submission(submission)
 
@@ -110,7 +110,7 @@ class SQLiteSubmissionRepository:
                 return "conflict"
 
     def get(self, submission_id: str) -> Submission | None:
-        """Retrouver la soumission originale."""
+        """Обработка и анализ учебных работ."""
 
         with closing(self._connect()) as connection:
             row = connection.execute(
@@ -130,7 +130,7 @@ class SQLiteSubmissionRepository:
         )
 
     def get_hash(self, submission_id: str) -> str | None:
-        """Retrouver l'empreinte de la soumission."""
+        """Обработка и анализ учебных работ."""
 
         with closing(self._connect()) as connection:
             row = connection.execute(
@@ -145,7 +145,7 @@ class SQLiteSubmissionRepository:
         return row["content_hash"] if row else None
 
     def count(self) -> int:
-        """Compter les soumissions enregistrées."""
+        """Обработка и анализ учебных работ."""
 
         with closing(self._connect()) as connection:
             return connection.execute(
@@ -155,7 +155,7 @@ class SQLiteSubmissionRepository:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Importer des soumissions dans SQLite"
+        description="Импорт студенческих работ в SQLite"
     )
 
     parser.add_argument(
@@ -201,7 +201,7 @@ def main() -> None:
     )
 
     print(
-        f"Soumissions sauvegardées : {repository.count()}"
+        f"Сохранено работ: {repository.count()}"
     )
 
     print(f"Base SQLite : {args.db}")

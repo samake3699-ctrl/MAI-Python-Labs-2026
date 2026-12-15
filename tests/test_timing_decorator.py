@@ -1,4 +1,4 @@
-"""Lab 1: approfondissement Python Core du decorateur type."""
+"""Пояснение к реализации компонента."""
 
 import inspect
 import unittest

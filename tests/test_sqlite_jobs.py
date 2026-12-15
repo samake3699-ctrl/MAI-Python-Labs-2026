@@ -1,5 +1,5 @@
 
-"""Tests du stockage permanent SQLite des tâches."""
+"""Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
 import sqlite3
 import tempfile
@@ -70,7 +70,7 @@ class TestSQLiteJobRepository(unittest.TestCase):
 
         job.transition(
             JobStatus.FAILED,
-            error="Erreur du test",
+            error="Ошибка теста",
         )
         self.repo.update_status(job)
 
@@ -79,7 +79,7 @@ class TestSQLiteJobRepository(unittest.TestCase):
         ).get(job.job_id)
 
         self.assertEqual(failed.status, JobStatus.FAILED)
-        self.assertEqual(failed.error, "Erreur du test")
+        self.assertEqual(failed.error, "Ошибка теста")
         self.assertIsNotNone(failed.finished_at)
 
     def test_duplicate_identifier_is_rejected(self):

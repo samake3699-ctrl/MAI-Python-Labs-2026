@@ -1,4 +1,4 @@
-"""Ne jamais conserver de messages d'exception bruts dans SQLite."""
+"""Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
 import sqlite3
 import tempfile

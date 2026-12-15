@@ -1,5 +1,5 @@
 
-"""Lab 3 : comparaison CPU séquentiel, threads et processus."""
+"""Управление заданиями и ограничением конкурентного выполнения."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from pathlib import Path
 
 
 def cpu_task(task: tuple[int, int]) -> int:
-    """Calcul Python déterministe, sans disque ni réseau."""
+    """Пояснение к реализации компонента."""
     index, iterations = task
     value = (index + 1) * 2654435761 & 0xFFFFFFFF
 
@@ -40,7 +40,7 @@ def run_cpu_mode(
         raise ValueError(f"Mode inconnu : {mode}")
 
     if workers < 1 or not tasks:
-        raise ValueError("Paramètres invalides")
+        raise ValueError("Некорректные параметры")
 
     started = time.perf_counter()
 
@@ -86,7 +86,7 @@ def benchmark_cpu(
 
     if min(task_count, iterations, workers, repeats) < 1:
         raise ValueError(
-            "Tous les paramètres doivent être >= 1"
+            "Все параметры должны быть >= 1"
         )
 
     tasks = [
@@ -111,15 +111,15 @@ def benchmark_cpu(
 
             if result["checksum"] != reference_checksum:
                 raise AssertionError(
-                    "Résultats différents entre les modes"
+                    "Результаты отличаются между режимами"
                 )
 
             print(
-                f"{mode:11s} essai={trial}/{repeats} "
-                f"temps={result['wall_seconds']:.3f}s "
-                f"débit="
+                f"{mode:11s} запуск={trial}/{repeats} "
+                f"время={result['wall_seconds']:.3f}s "
+                f"производительность="
                 f"{result['throughput_tasks_per_second']:.2f} "
-                f"tâches/s",
+                f"заданий/с",
                 flush=True,
             )
 
@@ -150,7 +150,7 @@ def benchmark_cpu(
 
     return {
         "workload": (
-            "Calcul Python pur déterministe, sans I/O"
+            "Детерминированные вычисления Python без I/O"
         ),
         "task_count": task_count,
         "iterations_per_task": iterations,
@@ -159,15 +159,15 @@ def benchmark_cpu(
         "checksum": reference_checksum,
         "results": summary,
         "caveat": (
-            "Le démarrage des processus est inclus ; "
-            "les performances dépendent du système."
+            "Время запуска процессов включено; "
+            "результаты зависят от системы."
         ),
     }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Benchmark CPU du Lab 3"
+        description="CPU benchmark — лабораторная работа № 3"
     )
 
     parser.add_argument(
@@ -211,9 +211,9 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    print("Résultats enregistrés :", args.output)
+    print("Результаты сохранены:", args.output)
     print(
-        "Empreinte identique dans les trois modes :",
+        "Контрольная сумма одинакова во всех трёх режимах:",
         result["checksum"],
     )
 

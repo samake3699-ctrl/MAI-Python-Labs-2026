@@ -1,5 +1,5 @@
 
-"""Exécuteur borné pour les analyses du TP3."""
+"""Обработка и анализ учебных работ."""
 
 from concurrent.futures import Future, ThreadPoolExecutor
 import math
@@ -13,15 +13,15 @@ T = TypeVar("T")
 
 
 class QueueFullError(RuntimeError):
-    """Aucune place disponible pour une nouvelle analyse."""
+    """Обработка и анализ учебных работ."""
 
 
 class AnalysisTimedOut(TimeoutError):
-    """Le délai d'exécution de l'analyse a été dépassé."""
+    """Обработка и анализ учебных работ."""
 
 
 class BoundedJobExecutor:
-    """Exécuter des tâches avec une concurrence et une file limitées."""
+    """Управление заданиями и ограничением конкурентного выполнения."""
 
     def __init__(
         self,
@@ -35,7 +35,7 @@ class BoundedJobExecutor:
             or queue_limit < 0
         ):
             raise ValueError(
-                "Limites de concurrence ou de file invalides"
+                "Некорректные ограничения числа исполнителей или очереди"
             )
 
         self.concurrency_limit = concurrency_limit
@@ -96,26 +96,26 @@ class BoundedJobExecutor:
         *,
         stop_token: CancellationToken | None = None,
     ) -> Future[T]:
-        """Soumettre une tâche sans attendre."""
+        """Управление заданиями и ограничением конкурентного выполнения."""
 
         if not self._slots.acquire(blocking=False):
             raise QueueFullError(
-                "File d'attente pleine : tâche refusée"
+                "Очередь заполнена: задание отклонено"
             )
 
         try:
             with self._lock:
                 if self._closed:
-                    raise RuntimeError("Exécuteur fermé")
+                    raise RuntimeError("Исполнитель закрыт")
 
                 if job.status is not JobStatus.QUEUED:
                     raise ValueError(
-                        "La tâche doit être en attente"
+                        "Задание должно находиться в очереди"
                     )
 
                 if job.job_id in self._futures:
                     raise ValueError(
-                        "Identifiant de tâche déjà utilisé"
+                        "Идентификатор задания уже использован"
                     )
 
                 future = self._pool.submit(
@@ -142,21 +142,21 @@ class BoundedJobExecutor:
 
 
     def cancel(self, job_id: str) -> bool:
-        """Annuler une tâche qui n'a pas encore commencé."""
+        """Управление временем выполнения и остановкой операций."""
 
         with self._lock:
             if job_id not in self._futures:
                 raise KeyError(
-                    f"Tâche inconnue : {job_id}"
+                    f"Неизвестное задание: {job_id}"
                 )
 
             future = self._futures[job_id]
 
-            # False : tâche déjà en cours ou terminée.
+            # Управление заданиями и ограничением конкурентного выполнения.
             if not future.cancel():
                 return False
 
-            # True : tâche annulée avant son démarrage.
+            # Управление временем выполнения и остановкой операций.
             job = self._jobs[job_id]
             job.transition(JobStatus.CANCELLED)
 
@@ -168,7 +168,7 @@ class BoundedJobExecutor:
         job_id: str,
         timeout_seconds: float,
     ):
-        """Attendre le résultat pendant une durée limitée."""
+        """Формирование и сохранение результатов анализа."""
 
         import math
 
@@ -179,19 +179,19 @@ class BoundedJobExecutor:
             or timeout_seconds <= 0
         ):
             raise ValueError(
-                "Le délai doit être un nombre positif et fini"
+                "Время ожидания должно быть положительным конечным числом"
             )
 
         with self._lock:
             if job_id not in self._futures:
                 raise KeyError(
-                    f"Tâche inconnue : {job_id}"
+                    f"Неизвестное задание: {job_id}"
                 )
 
             future = self._futures[job_id]
 
-        # Si le délai expire, future.result() lève
-        # TimeoutError. La tâche continue à s'exécuter.
+        # Пояснение к реализации компонента.
+        # Управление временем выполнения и остановкой операций.
         return future.result(timeout=timeout_seconds)
 
 
@@ -202,20 +202,14 @@ class BoundedJobExecutor:
         *,
         timeout_seconds: float | None = None,
     ) -> Future[T]:
-        """Exécuter une tâche coopérative, avec deadline facultative.
-
-        Le timeout commence au démarrage effectif du worker, pas dans la file.
-        Le watchdog signale l'arrêt, mais ne tue jamais le thread Python.
-        La transition TIMED_OUT n'a lieu qu'à la sortie du worker : aucun
-        rapport de succès tardif ne peut alors remplacer ce statut.
-        """
+        """Управление временем выполнения и остановкой операций."""
         if timeout_seconds is not None and (
             isinstance(timeout_seconds, bool)
             or not isinstance(timeout_seconds, (int, float))
             or not math.isfinite(timeout_seconds)
             or timeout_seconds <= 0
         ):
-            raise ValueError("timeout_seconds doit être positif et fini")
+            raise ValueError("timeout_seconds должен быть положительным конечным числом")
 
         token = CancellationToken()
 
@@ -228,8 +222,8 @@ class BoundedJobExecutor:
                     expired.set()
                     token.request_stop()
 
-                # Création dans run() : l'attente en file ne consomme
-                # pas le budget d'exécution du job.
+                # Управление временем выполнения и остановкой операций.
+                # Управление заданиями и ограничением конкурентного выполнения.
                 watchdog = Timer(timeout_seconds, on_deadline)
                 watchdog.daemon = True
                 watchdog.start()
@@ -239,12 +233,12 @@ class BoundedJobExecutor:
                 result = analyzer(token)
                 token.checkpoint()
                 if expired.is_set():
-                    raise AnalysisTimedOut("Délai d'exécution dépassé")
+                    raise AnalysisTimedOut("Превышено время выполнения")
                 return result
 
             except AnalysisCancelled as exc:
                 if expired.is_set():
-                    raise AnalysisTimedOut("Délai d'exécution dépassé") from exc
+                    raise AnalysisTimedOut("Превышено время выполнения") from exc
                 raise
 
             finally:
@@ -258,12 +252,12 @@ class BoundedJobExecutor:
         )
 
     def request_stop(self, job_id: str) -> bool:
-        """Demander l'arrêt sans tuer brutalement le thread."""
+        """Управление временем выполнения и остановкой операций."""
 
         with self._lock:
             if job_id not in self._futures:
                 raise KeyError(
-                    f"Tâche inconnue : {job_id}"
+                    f"Неизвестное задание: {job_id}"
                 )
 
             future = self._futures[job_id]
@@ -277,7 +271,7 @@ class BoundedJobExecutor:
 
 
     def shutdown(self, wait: bool = True) -> None:
-        """Fermer l'exécuteur."""
+        """Пояснение к реализации компонента."""
 
         with self._lock:
             self._closed = True

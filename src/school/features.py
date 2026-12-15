@@ -22,7 +22,7 @@ IGNORED_TOKENS = {
 
 
 def extract_code_tokens(code: str) -> list[CodeToken]:
-    """Extraire les tokens significatifs d'un code Python."""
+    """Сравнение программ с использованием признаков кода."""
 
     reader = io.StringIO(code).readline
     results = []

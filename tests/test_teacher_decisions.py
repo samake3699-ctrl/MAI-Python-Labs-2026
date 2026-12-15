@@ -1,5 +1,5 @@
 
-"""Tests des decisions humaines du Lab 4."""
+"""Проверка корректности и ожидаемого поведения."""
 
 import sqlite3
 import tempfile
@@ -93,7 +93,7 @@ class TestTeacherDecisions(unittest.TestCase):
     def test_policy_violation_with_rationale(self):
         decision = self.make_decision(
             outcome="policy_violation",
-            rationale="Violation confirmee par le professeur",
+            rationale="Нарушение подтверждено преподавателем",
         )
 
         self.repository.add(decision)
@@ -113,7 +113,7 @@ class TestTeacherDecisions(unittest.TestCase):
             report_id=self.report_id,
             teacher_id="teacher-001",
             outcome="needs_clarification",
-            rationale="Demander une explication",
+            rationale="Запросить объяснение",
             created_at=datetime(
                 2026, 11, 13, 12, 0,
                 tzinfo=timezone.utc,
@@ -173,8 +173,8 @@ class TestTeacherDecisions(unittest.TestCase):
         self.assertEqual(self.repository.count(), 1)
 
     def test_report_does_not_create_teacher_decision(self):
-        # Le rapport automatique existe deja dans setUp.
-        # Aucune decision humaine ne doit etre creee.
+        # Формирование и сохранение результатов анализа.
+        # Пояснение к реализации компонента.
         self.assertEqual(self.repository.count(), 0)
 
         history = self.repository.list_for_report(

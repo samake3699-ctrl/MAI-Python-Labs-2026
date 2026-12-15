@@ -1,6 +1,6 @@
 
 class AnalysisFailure(Exception):
-    """Erreur produite pendant une analyse."""
+    """Проверка ошибок и обработка исключений."""
 
     def __init__(self, message: str, error_code: str):
         super().__init__(message)
@@ -8,10 +8,10 @@ class AnalysisFailure(Exception):
 
 
 class PermanentAnalysisError(AnalysisFailure):
-    """Erreur qui ne doit pas être réessayée automatiquement."""
+    """Проверка ошибок и обработка исключений."""
     pass
 
 
 class TransientAnalysisError(AnalysisFailure):
-    """Erreur temporaire qui peut être réessayée."""
+    """Проверка ошибок и обработка исключений."""
     pass

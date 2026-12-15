@@ -1,5 +1,5 @@
 
-"""Démonstration du changement de modèle autorisé - Lab 2."""
+"""Пояснение к реализации компонента."""
 
 import hashlib
 import json
@@ -11,7 +11,7 @@ from .evaluation import build_report, load_scored_pairs
 
 
 def ensure_config(directory: Path) -> Path:
-    """Créer une configuration v2 modifiable."""
+    """Проверка параметров и конфигурации."""
 
     path = directory / "template_config_v2.json"
 
@@ -37,7 +37,7 @@ def ensure_config(directory: Path) -> Path:
 
 
 def run_demo(directory: str | Path) -> dict:
-    """Comparer la version initiale et la nouvelle configuration."""
+    """Измерение и сравнение производительности."""
 
     directory = Path(directory)
     config_path = ensure_config(directory)
@@ -56,7 +56,7 @@ def run_demo(directory: str | Path) -> dict:
         or not version.startswith("v")
         or not version[1:].isdigit()
     ):
-        raise ValueError("Version de configuration invalide")
+        raise ValueError("Некорректная версия конфигурации")
 
     if (
         not isinstance(templates, dict)
@@ -66,19 +66,19 @@ def run_demo(directory: str | Path) -> dict:
             for key, value in templates.items()
         )
     ):
-        raise ValueError("Modèles invalides")
+        raise ValueError("Некорректные шаблоны")
 
     if (
         old_id not in templates
         or new_id not in templates
         or old_id == new_id
     ):
-        raise ValueError("Identifiants de modèles invalides")
+        raise ValueError("Некорректные идентификаторы шаблонов")
 
     target = directory / f"demo_{version}"
     target.mkdir(parents=True, exist_ok=True)
 
-    # Préserver les annotations et les provenances.
+    # Пояснение к реализации компонента.
     for name in ("provenance.jsonl", "pairs.jsonl"):
         copyfile(directory / name, target / name)
 
@@ -98,7 +98,7 @@ def run_demo(directory: str | Path) -> dict:
         records.append(record)
 
     if changed == 0:
-        raise ValueError("Aucune soumission concernée par le modèle")
+        raise ValueError("Шаблон не затронул ни одной работы")
 
     (target / "submissions.jsonl").write_text(
         "".join(
@@ -108,7 +108,7 @@ def run_demo(directory: str | Path) -> dict:
         encoding="utf-8",
     )
 
-    # Comparer les mêmes paires avec les deux configurations.
+    # Измерение и сравнение производительности.
     original_pairs = load_scored_pairs(directory)
 
     updated_pairs = load_scored_pairs(
@@ -144,8 +144,8 @@ def run_demo(directory: str | Path) -> dict:
     updated_report["changed_pair_ids"] = affected
 
     updated_report["note"] = (
-        "Simulation pédagogique du changement de modèle. "
-        "Il ne s'agit pas d'une nouvelle évaluation indépendante."
+        "Учебная симуляция изменения шаблона. "
+        "Это не новая независимая оценка."
     )
 
     report_path = (
@@ -199,11 +199,11 @@ def main() -> None:
 
     print(
         f"Version {result['to']} : "
-        f"{result['changed_submissions']} soumissions concernées"
+        f"{result['changed_submissions']} затронутых работ"
     )
 
     print(
-        "Paires dont le score change :",
+        "Пар с изменённой оценкой:",
         result["changed_pairs"],
     )
 
@@ -215,7 +215,7 @@ def main() -> None:
         )
 
     print(
-        "Fichiers créés dans :",
+        "Файлы созданы в каталоге:",
         directory / f"demo_{result['to']}",
     )
 

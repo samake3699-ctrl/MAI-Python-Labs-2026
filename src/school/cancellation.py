@@ -1,25 +1,25 @@
 
-"""Annulation coopérative des analyses du Lab 3."""
+"""Управление временем выполнения и остановкой операций."""
 
 from threading import Event
 
 
 class AnalysisCancelled(Exception):
-    """Une analyse s'est arrêtée à la demande de l'utilisateur."""
+    """Управление временем выполнения и остановкой операций."""
 
 
 class CancellationToken:
-    """Signal d'arrêt partagé entre l'exécuteur et l'analyse."""
+    """Управление временем выполнения и остановкой операций."""
 
     def __init__(self) -> None:
         self._event = Event()
 
     def request_stop(self) -> None:
-        """Demander l'arrêt de l'analyse."""
+        """Управление временем выполнения и остановкой операций."""
         self._event.set()
 
     def wait_for_stop(self, timeout: float | None = None) -> bool:
-        """Attendre un signal d'arrêt, sans boucle active."""
+        """Управление временем выполнения и остановкой операций."""
         return self._event.wait(timeout)
 
     @property
@@ -27,8 +27,8 @@ class CancellationToken:
         return self._event.is_set()
 
     def checkpoint(self) -> None:
-        """Interrompre l'analyse si un arrêt a été demandé."""
+        """Управление временем выполнения и остановкой операций."""
         if self.stop_requested:
             raise AnalysisCancelled(
-                "Arrêt demandé par l'utilisateur"
+                "Пользователь запросил остановку"
             )

@@ -87,7 +87,7 @@ class TestTemplateVersioning(unittest.TestCase):
 
         with self.assertRaisesRegex(
             ValueError,
-            "Identifiants",
+            "идентификаторы",
         ):
             run_demo(self.directory)
 

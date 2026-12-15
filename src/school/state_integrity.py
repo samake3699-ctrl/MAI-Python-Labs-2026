@@ -1,5 +1,5 @@
 
-"""Contrôler la cohérence SQLite des tâches et rapports."""
+"""Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from .sqlite_reports import SQLiteReportRepository
 
 
 class SQLiteStateInspector:
-    """Protéger les transitions et auditer les états."""
+    """Пояснение к реализации компонента."""
 
     def __init__(self, database_path: str | Path):
         self.path = Path(database_path)
@@ -65,7 +65,7 @@ class SQLiteStateInspector:
         return connection
 
     def status(self, job_id: str) -> JobStatus | None:
-        """Lire le statut enregistré d'une tâche."""
+        """Управление заданиями и ограничением конкурентного выполнения."""
 
         with closing(self._connect()) as connection:
             row = connection.execute(
@@ -79,7 +79,7 @@ class SQLiteStateInspector:
         return JobStatus(row["status"])
 
     def audit(self) -> dict:
-        """Vérifier les rapports et les dates sans modifier SQLite."""
+        """Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
         with closing(self._connect()) as connection:
             rows = connection.execute("""
@@ -127,29 +127,29 @@ class SQLiteStateInspector:
                 started or finished
             ):
                 errors.append(
-                    f"{job_id}: QUEUED avec dates d'exécution"
+                    f"{job_id}: QUEUED с временными метками выполнения"
                 )
 
             if status == "running" and (
                 not started or finished
             ):
                 errors.append(
-                    f"{job_id}: RUNNING avec dates incohérentes"
+                    f"{job_id}: RUNNING с несогласованными временными метками"
                 )
 
             if status in terminal and not finished:
                 errors.append(
-                    f"{job_id}: statut terminal sans finished_at"
+                    f"{job_id}: терминальный статус без finished_at"
                 )
 
             if status == "succeeded" and not has_report:
                 errors.append(
-                    f"{job_id}: SUCCEEDED sans rapport"
+                    f"{job_id}: SUCCEEDED без отчёта"
                 )
 
             if status != "succeeded" and has_report:
                 errors.append(
-                    f"{job_id}: rapport avec statut {status}"
+                    f"{job_id}: отчёт со статусом {status}"
                 )
 
             if status not in valid_statuses:

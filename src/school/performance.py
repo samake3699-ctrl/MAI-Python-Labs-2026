@@ -1,5 +1,5 @@
 
-"""Mesurer les performances du pipeline du Lab 2."""
+"""Измерение и сравнение производительности."""
 
 from __future__ import annotations
 
@@ -28,10 +28,10 @@ def prepare_load(
     size: int,
     seed: int,
 ) -> str:
-    """Créer des données synthétiques de charge reproductibles."""
+    """Пояснение к реализации компонента."""
 
     if size <= 0:
-        raise ValueError("La taille doit être positive")
+        raise ValueError("Размер должен быть положительным")
 
     examples = []
 
@@ -44,7 +44,7 @@ def prepare_load(
         examples.append(data)
 
     if not examples:
-        raise ValueError("Le corpus est vide")
+        raise ValueError("Корпус пуст")
 
     rng = random.Random(seed)
 
@@ -76,7 +76,7 @@ def measure_once(
     path: Path,
     reference_code: str,
 ) -> dict[str, float | int]:
-    """Mesurer une exécution du pipeline."""
+    """Измерение и сравнение производительности."""
 
     count = 0
     undefined = 0
@@ -134,7 +134,7 @@ def benchmark(
     repeats: int = 3,
     seed: int = 42,
 ) -> dict:
-    """Répéter les mesures sur les mêmes jeux de données."""
+    """Измерение и сравнение производительности."""
 
     if (
         repeats < 1
@@ -142,7 +142,7 @@ def benchmark(
         or any(size < 1 for size in sizes)
     ):
         raise ValueError(
-            "Tailles et répétitions doivent être positives"
+            "Размеры и число повторений должны быть положительными"
         )
 
     source = Path(source)
@@ -175,14 +175,14 @@ def benchmark(
 
                 if result["processed"] != size:
                     raise AssertionError(
-                        "Nombre de soumissions incohérent"
+                        "Несогласованное количество работ"
                     )
 
                 trials.append(result)
 
                 print(
-                    f"{size} entrées | "
-                    f"essai {repeat}/{repeats} | "
+                    f"Количество записей: {size} | "
+                    f"запуск {repeat}/{repeats} | "
                     f"{result['wall_seconds']:.3f} s | "
                     f"{result['peak_mib']:.2f} MiB",
                     flush=True,
@@ -221,8 +221,8 @@ def benchmark(
             "vs fixed reference"
         ),
         "note": (
-            "N comparaisons contre une référence fixe, "
-            "pas toutes les paires possibles"
+            "N сравнений с фиксированным эталоном, "
+            "а не все возможные пары"
         ),
         "seed": seed,
         "repeats": repeats,
@@ -231,7 +231,7 @@ def benchmark(
         "platform": platform.platform(),
         "memory_profiler": (
             "tracemalloc : allocations Python, "
-            "pas RAM totale du processus"
+            "не вся оперативная память процесса"
         ),
         "generation_included_in_timing": False,
         "results": results,
@@ -300,7 +300,7 @@ def main() -> None:
     )
 
     print(
-        f"Rapport enregistré : {args.output}"
+        f"Отчёт сохранён: {args.output}"
     )
 
 

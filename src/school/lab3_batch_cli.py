@@ -1,4 +1,4 @@
-"""Lab 3: demonstration CLI des statuts d'un lot borne de jobs."""
+"""Управление заданиями и ограничением конкурентного выполнения."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ def run_batch(jobs_count: int = 20, workers: int = 3, queue: int = 5, fail_every
         return {"item": index, "review_required": False}
 
     with BoundedJobExecutor(concurrency_limit=workers, queue_limit=queue) as executor:
-        # Soumettre par paquets de workers pour respecter les limites sans sommeil arbitraire.
+        # Управление заданиями и ограничением конкурентного выполнения.
         for start in range(1, jobs_count + 1, workers):
             submitted: list[Future] = []
             for index in range(start, min(start + workers, jobs_count + 1)):
@@ -40,7 +40,7 @@ def run_batch(jobs_count: int = 20, workers: int = 3, queue: int = 5, fail_every
                 try:
                     future.result()
                 except ValueError:
-                    # Une erreur n'interrompt pas les autres jobs (collect-errors).
+                    # Проверка ошибок и обработка исключений.
                     pass
 
     return {

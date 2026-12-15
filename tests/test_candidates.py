@@ -27,7 +27,7 @@ def example(sid, student, code, assignment="assignment-001", template_id=None):
         assignment_id=assignment,
         submitted_at=datetime(2026, 10, 15, tzinfo=timezone.utc),
         ai_declaration=AIDeclaration(used=False, verified_by_student=True),
-        text="exemple de test",
+        text="тестовый пример",
         code=code,
         template_id=template_id,
     )

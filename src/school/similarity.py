@@ -7,10 +7,10 @@ def make_ngrams(
     values: Sequence[str],
     n: int = 3,
 ) -> set[tuple[str, ...]]:
-    """Construire des groupes de n tokens consécutifs."""
+    """Сравнение программ с использованием признаков кода."""
 
     if n < 1:
-        raise ValueError("n doit être supérieur ou égal à 1")
+        raise ValueError("n должен быть не меньше 1")
 
     return {
         tuple(values[i:i + n])
@@ -22,7 +22,7 @@ def jaccard_similarity(
     left: set[tuple[str, ...]],
     right: set[tuple[str, ...]],
 ) -> float:
-    """Calculer le recouvrement entre deux ensembles."""
+    """Пояснение к реализации компонента."""
 
     if not left or not right:
         return 0.0
@@ -37,7 +37,7 @@ def compare_python_code(
     code_a: str,
     code_b: str,
 ) -> float | None:
-    """Comparer deux codes Python avec des 3-grammes."""
+    """Измерение и сравнение производительности."""
 
     tokens_a = [
         token.value

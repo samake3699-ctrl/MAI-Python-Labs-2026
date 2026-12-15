@@ -9,7 +9,7 @@ from src.school.streaming import iter_jsonl_results
 class TestStreaming(unittest.TestCase):
 
     def test_continue_after_invalid_json(self):
-        """Une ligne incorrecte ne doit pas arrêter la lecture."""
+        """Управление временем выполнения и остановкой операций."""
 
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "test.jsonl"
@@ -36,7 +36,7 @@ class TestStreaming(unittest.TestCase):
             self.assertIsNone(results[2][2])
 
     def test_reject_non_object_json(self):
-        """Un tableau JSON ne doit pas être accepté comme objet."""
+        """Пояснение к реализации компонента."""
 
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "test.jsonl"
@@ -47,10 +47,10 @@ class TestStreaming(unittest.TestCase):
 
             self.assertEqual(len(results), 1)
             self.assertIsNone(results[0][1])
-            self.assertIn("objet JSON", results[0][2])
+            self.assertIn("объект JSON", results[0][2])
 
     def test_skip_empty_lines(self):
-        """Les lignes vides sont ignorées, sans fausser les numéros."""
+        """Пояснение к реализации компонента."""
 
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "test.jsonl"

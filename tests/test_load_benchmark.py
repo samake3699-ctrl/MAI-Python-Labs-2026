@@ -1,5 +1,5 @@
 
-"""Tests du benchmark concurrent et de la persistance."""
+"""Проверка корректности и ожидаемого поведения."""
 
 import tempfile
 import unittest

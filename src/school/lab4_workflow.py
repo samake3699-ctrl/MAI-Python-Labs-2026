@@ -1,5 +1,5 @@
 
-"""Scenario complet et demonstratif du Lab 4."""
+"""Пояснение к реализации компонента."""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def call_cli(
     database: Path,
     *arguments: str,
 ) -> dict | list:
-    """Executer une commande de notre application."""
+    """Пояснение к реализации компонента."""
 
     environment = os.environ.copy()
     environment["PYTHONIOENCODING"] = "utf-8"
@@ -55,7 +55,7 @@ def call_cli(
 
     if completed.returncode != 0:
         raise RuntimeError(
-            "Commande en echec : "
+            "Ошибка выполнения команды: "
             + " ".join(command)
             + "\n"
             + completed.stderr
@@ -87,7 +87,7 @@ def run_workflow(
     decision_id = f"decision-{unique_id}"
 
     # 1. Etudiant : soumission deja validee
-    # par notre CLI du Lab 3.
+    # Пояснение к реализации компонента.
     submission = call_cli(
         "src.school.lab3_cli",
         database,
@@ -116,8 +116,8 @@ def run_workflow(
         job_id,
     )
 
-    # Verifier aussi la commande de lecture
-    # du rapport dans une nouvelle session CLI.
+    # Пояснение к реализации компонента.
+    # Формирование и сохранение результатов анализа.
     call_cli(
         "src.school.lab3_cli",
         database,
@@ -131,10 +131,10 @@ def run_workflow(
 
     if saved_report is None:
         raise RuntimeError(
-            "Le rapport final est introuvable"
+            "Итоговый отчёт не найден"
         )
 
-    # 3. Professeur : decision humaine.
+    # Пояснение к реализации компонента.
     decision = call_cli(
         "src.school.lab4_cli",
         database,
@@ -159,8 +159,8 @@ def run_workflow(
 
     # 4. Vue etudiant :
     # Retour limite aux champs pedagogiques.
-    # Ne jamais exposer teacher_id
-    # ou la justification interne du professeur.
+    # Пояснение к реализации компонента.
+    # Пояснение к реализации компонента.
     result = saved_report["result"]
 
     student_view = {
@@ -183,7 +183,7 @@ def run_workflow(
 
     if repository.get(decision_id) is None:
         raise RuntimeError(
-            "Decision du professeur non sauvegardee"
+            "Решение преподавателя не сохранено"
         )
 
     return {

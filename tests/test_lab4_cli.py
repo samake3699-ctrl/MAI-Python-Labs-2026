@@ -1,5 +1,5 @@
 
-"""Tests de la CLI du Lab 4."""
+"""Проверка корректности и ожидаемого поведения."""
 
 import io
 import json

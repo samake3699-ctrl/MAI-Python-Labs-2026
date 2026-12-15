@@ -1,5 +1,5 @@
 
-"""Audit de conformité des données du laboratoire 2."""
+"""Пояснение к реализации компонента."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ def check_evidence(
     left_code: str,
     right_code: str,
 ) -> None:
-    """Vérifier les numéros de ligne des preuves."""
+    """Проверка корректности и ожидаемого поведения."""
 
     if evidence is None:
         return
@@ -36,13 +36,13 @@ def check_evidence(
             or end > line_count
         ):
             raise ValueError(
-                f"Preuve invalide : lignes "
+                f"Некорректная ссылка на строки : lignes "
                 f"{side} {start}-{end}"
             )
 
 
 def audit_corpus(directory: str | Path) -> dict:
-    """Contrôler le corpus et ses preuves de comparaison."""
+    """Проверка корректности и ожидаемого поведения."""
 
     directory = Path(directory)
     submissions = {}
@@ -59,14 +59,14 @@ def audit_corpus(directory: str | Path) -> dict:
 
         if submission.submission_id in submissions:
             raise ValueError(
-                f"Soumission dupliquée : "
+                f"Повторная работа: "
                 f"{submission.submission_id}"
             )
 
         submissions[submission.submission_id] = submission
 
-    # Réutilise les vérifications déjà réalisées
-    # dans notre module evaluation.py.
+    # Проверка корректности и ожидаемого поведения.
+    # Пояснение к реализации компонента.
     pairs = load_scored_pairs(directory)
 
     evidence_count = 0
@@ -98,8 +98,8 @@ def audit_corpus(directory: str | Path) -> dict:
         "self_match_checked": True,
         "evidence_ranges_checked": True,
         "warning": (
-            "Corpus pédagogique synthétique : "
-            "ne pas inférer un plagiat."
+            "Учебный синтетический корпус: "
+            "нельзя делать вывод о плагиате."
         ),
     }
 
@@ -122,16 +122,16 @@ def main() -> None:
 
     print(
         f"Audit OK : {report['n_submissions']} "
-        f"soumissions, {report['n_pairs']} paires"
+        f"работ, {report['n_pairs']} paires"
     )
 
     print(
         f"Tuning : {report['n_tuning']} ; "
-        f"évaluation : {report['n_evaluation']}"
+        f"оценка: {report['n_evaluation']}"
     )
 
     print(
-        "Paires modèle autorisé :",
+        "Пары с разрешённым шаблоном:",
         report["n_template_only"],
     )
 
@@ -140,7 +140,7 @@ def main() -> None:
         report["n_valid_evidence"],
     )
 
-    print(f"Rapport enregistré : {output}")
+    print(f"Отчёт сохранён: {output}")
 
 
 if __name__ == "__main__":

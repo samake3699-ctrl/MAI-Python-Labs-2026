@@ -1,5 +1,5 @@
 
-"""Tests de l'historique SQLite des tentatives (Lab 4)."""
+"""Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
 import sqlite3
 import tempfile
@@ -15,15 +15,15 @@ from src.school.sqlite_attempts import SQLiteAttemptRepository
 class TestSQLiteAttempts(unittest.TestCase):
 
     def setUp(self):
-        # Créer une base temporaire pour chaque test.
+        # Работа с постоянным хранилищем SQLite и согласованностью данных.
         self.temp_dir = tempfile.TemporaryDirectory()
         self.database = Path(self.temp_dir.name) / "test.sqlite3"
 
-        # Créer la table jobs.
+        # Управление заданиями и ограничением конкурентного выполнения.
         self.jobs = SQLiteJobRepository(self.database)
 
-        # Ajouter une tâche qui sera utilisée
-        # pour tester ses différentes tentatives.
+        # Управление заданиями и ограничением конкурентного выполнения.
+        # Проверка корректности и ожидаемого поведения.
         self.jobs.add(
             AnalysisJob(
                 job_id="job-001",
@@ -68,7 +68,7 @@ class TestSQLiteAttempts(unittest.TestCase):
         self.assertIsNotNone(history[0]["finished_at"])
 
     def test_multiple_attempts(self):
-        # Première tentative : échec.
+        # Проверка ошибок и обработка исключений.
         self.attempts.start(
             "job-001", 1, "corr-001", "1.0"
         )
@@ -77,7 +77,7 @@ class TestSQLiteAttempts(unittest.TestCase):
             "job-001", 1, "failed", 50.0, "DB_BUSY"
         )
 
-        # Deuxième tentative : réussite.
+        # Пояснение к реализации компонента.
         self.attempts.start(
             "job-001", 2, "corr-001", "1.0"
         )
@@ -134,7 +134,7 @@ class TestSQLiteAttempts(unittest.TestCase):
             "job-001", 1, "failed", 30.0, "DB_BUSY"
         )
 
-        # Recréer le dépôt pour simuler une nouvelle session.
+        # Работа с постоянным хранилищем SQLite и согласованностью данных.
         reopened = SQLiteAttemptRepository(self.database)
 
         history = reopened.list_for_job("job-001")

@@ -54,7 +54,7 @@ class TestKeywordPluginContract(unittest.TestCase):
         self.assertIsNone(report.rubric_feedback[0]["score"])
 
     def test_student_code_not_executed(self):
-        # Si une execution avait lieu, cette chaine pourrait provoquer une erreur.
+        # Проверка ошибок и обработка исключений.
         submission = make_submission("raise RuntimeError('never run')\n# TODO")
         original = submission.code
         report = AnalysisService(self.registry).run(

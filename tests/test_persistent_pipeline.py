@@ -1,5 +1,5 @@
 
-"""Tests de l'intégration exécuteur concurrent + SQLite."""
+"""Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
 import sqlite3
 import tempfile
@@ -125,7 +125,7 @@ class TestPersistentPipeline(unittest.TestCase):
             started.set()
 
             if not release.wait(5):
-                raise TimeoutError("Test bloqué")
+                raise TimeoutError("Тест заблокирован")
 
             return {"ok": True}
 

@@ -1,7 +1,4 @@
-"""Candidats de similarité : filtres, modèles autorisés et preuves vérifiables.
-
-Le score est une indication technique, jamais un jugement de plagiat.
-"""
+"""Проверка корректности и ожидаемого поведения."""
 from __future__ import annotations
 
 import tokenize
@@ -16,7 +13,7 @@ from .similarity import compare_python_code
 
 @dataclass(frozen=True)
 class LineEvidence:
-    """Un 3-gramme commun et les lignes réelles des deux codes."""
+    """Пояснение к реализации компонента."""
     left_start: int
     left_end: int
     right_start: int
@@ -26,7 +23,7 @@ class LineEvidence:
 
 @dataclass(frozen=True)
 class SimilarityCandidate:
-    """Une comparaison entre deux étudiants du même devoir."""
+    """Обработка и анализ учебных работ."""
     source_id: str
     candidate_id: str
     token_score: float | None
@@ -40,7 +37,7 @@ class SimilarityCandidate:
 def without_authorized_template(
     submission: Submission, templates: Mapping[str, str]
 ) -> tuple[str, tuple[int, ...]]:
-    """Masquer les lignes exactes autorisées en conservant leur numérotation."""
+    """Пояснение к реализации компонента."""
     template = templates.get(submission.template_id or "")
     if not template:
         return submission.code, ()
@@ -50,7 +47,7 @@ def without_authorized_template(
     removed: list[int] = []
     for number, line in enumerate(submission.code.splitlines(), start=1):
         if line in allowed_lines:
-            masked_lines.append("")  # Conserve la position des autres lignes.
+            masked_lines.append("")  # Пояснение к реализации компонента.
             removed.append(number)
         else:
             masked_lines.append(line)
@@ -58,7 +55,7 @@ def without_authorized_template(
 
 
 def common_token_evidence(left: str, right: str) -> LineEvidence | None:
-    """Trouver un 3-gramme commun, avec lignes réelles dans chaque code."""
+    """Пояснение к реализации компонента."""
     a: list[CodeToken] = extract_code_tokens(left)
     b: list[CodeToken] = extract_code_tokens(right)
     right_windows: dict[tuple[str, str, str], tuple[int, int]] = {}
@@ -78,11 +75,7 @@ def iter_candidates(
     submissions: Iterable[Submission],
     templates: Mapping[str, str],
 ) -> Iterable[SimilarityCandidate]:
-    """Comparer paresseusement une soumission aux travaux éligibles.
-
-    On garde les versions distinctes de chaque autre étudiant ; on exclut
-    le même étudiant, la même soumission et les autres exercices.
-    """
+    """Обработка и анализ учебных работ."""
     source_code, source_masked = without_authorized_template(source, templates)
     for other in submissions:
         if other.submission_id == source.submission_id:
@@ -127,9 +120,9 @@ def top_candidates(
     templates: Mapping[str, str],
     limit: int = 5,
 ) -> list[SimilarityCandidate]:
-    """Classer les candidats ; tri en mémoire O(N), à profiler au Lab 2."""
+    """Управление заданиями и ограничением конкурентного выполнения."""
     if limit < 0:
-        raise ValueError("limit doit être positif ou nul")
+        raise ValueError("limit должен быть неотрицательным")
     results = list(iter_candidates(source, submissions, templates))
     results.sort(
         key=lambda item: (

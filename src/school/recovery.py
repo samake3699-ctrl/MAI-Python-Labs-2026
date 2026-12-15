@@ -1,5 +1,5 @@
 
-"""Récupérer les tâches interrompues après un redémarrage."""
+"""Восстановление состояния после прерывания."""
 
 from __future__ import annotations
 
@@ -14,24 +14,24 @@ from .sqlite_jobs import SQLiteJobRepository
 
 
 INTERRUPTED_RUNNING = (
-    "Interruption du processus : résultat inconnu ; "
-    "nouvelle tentative avec un nouvel identifiant nécessaire"
+    "Прерывание процесса: результат неизвестен; "
+    "требуется новая попытка с новым идентификатором"
 )
 
 INTERRUPTED_QUEUED = (
-    "Interruption du processus : tâche jamais exécutée ; "
-    "nouvelle soumission nécessaire"
+    "Прерывание процесса: задание не выполнялось; "
+    "необходима повторная отправка"
 )
 
 
 def recover_interrupted_jobs(
     database_path: str | Path,
 ) -> dict[str, int]:
-    """Clore les tâches inachevées, sans worker actif."""
+    """Управление заданиями и ограничением конкурентного выполнения."""
 
     path = Path(database_path)
 
-    # Assurer la présence de la table jobs.
+    # Управление заданиями и ограничением конкурентного выполнения.
     SQLiteJobRepository(path)
 
     now = datetime.now(timezone.utc).isoformat()
@@ -45,8 +45,8 @@ def recover_interrupted_jobs(
         with connection:
             connection.execute("BEGIN IMMEDIATE")
 
-            # Vérifier qu'aucune tâche inachevée
-            # ne possède déjà un rapport enregistré.
+            # Проверка корректности и ожидаемого поведения.
+            # Формирование и сохранение результатов анализа.
             table_exists = connection.execute(
                 "SELECT 1 FROM sqlite_master "
                 "WHERE type='table' "
@@ -65,12 +65,12 @@ def recover_interrupted_jobs(
 
                 if inconsistent:
                     raise RuntimeError(
-                        "Rapport présent pour une tâche "
-                        "non terminée : "
+                        "Отчёт уже существует для задания "
+                        "с незавершённым статусом: "
                         f"{inconsistent[0]}"
                     )
 
-            # Clore les tâches interrompues en cours.
+            # Восстановление состояния после прерывания.
             running = connection.execute("""
                 UPDATE jobs
                    SET status = 'failed',
@@ -82,7 +82,7 @@ def recover_interrupted_jobs(
                 INTERRUPTED_RUNNING,
             )).rowcount
 
-            # Clore les tâches abandonnées en attente.
+            # Управление временем выполнения и остановкой операций.
             queued = connection.execute("""
                 UPDATE jobs
                    SET status = 'failed',
@@ -102,7 +102,7 @@ def recover_interrupted_jobs(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Récupération après interruption."
+        description="Восстановление после прерывания."
     )
 
     parser.add_argument(
@@ -116,7 +116,7 @@ def main() -> None:
     parser.add_argument(
         "--demo",
         action="store_true",
-        help="Créer des tâches fictives pour la démo.",
+        help="Создать демонстрационные задания.",
     )
 
     args = parser.parse_args()
@@ -155,19 +155,19 @@ def main() -> None:
             )
 
     print(
-        "ATTENTION : exécuter uniquement "
-        "si aucun worker n'utilise cette base."
+        "ВНИМАНИЕ: выполнять только "
+        "если ни один worker не использует эту базу."
     )
 
     result = recover_interrupted_jobs(args.db)
 
     print(
-        "RUNNING récupérées :",
+        "Восстановлено заданий RUNNING:",
         result["running_recovered"],
     )
 
     print(
-        "QUEUED récupérées :",
+        "Восстановлено заданий QUEUED:",
         result["queued_recovered"],
     )
 

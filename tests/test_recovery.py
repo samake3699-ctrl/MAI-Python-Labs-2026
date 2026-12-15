@@ -1,5 +1,5 @@
 
-"""Tests de récupération des tâches après interruption."""
+"""Восстановление состояния после прерывания."""
 
 import sqlite3
 import tempfile
@@ -63,7 +63,7 @@ class TestRecovery(unittest.TestCase):
         )
 
         self.assertIsNotNone(saved.finished_at)
-        self.assertIn("résultat inconnu", saved.error)
+        self.assertIn("результат неизвестен", saved.error)
 
     def test_queued_is_not_automatically_restarted(self):
         self.repo.add(make_job(2))
@@ -78,7 +78,7 @@ class TestRecovery(unittest.TestCase):
 
         self.assertEqual(saved.status, JobStatus.FAILED)
         self.assertIsNone(saved.started_at)
-        self.assertIn("jamais exécutée", saved.error)
+        self.assertIn("не выполнялось", saved.error)
 
     def test_terminal_statuses_are_preserved(self):
         statuses = (
@@ -207,7 +207,7 @@ class TestRecovery(unittest.TestCase):
 
         with self.assertRaisesRegex(
             RuntimeError,
-            "Rapport présent",
+            "Отчёт уже существует",
         ):
             recover_interrupted_jobs(self.path)
 

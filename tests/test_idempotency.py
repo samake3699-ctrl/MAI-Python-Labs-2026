@@ -1,5 +1,5 @@
 
-"""Tests du registre SQLite des clés d'idempotence."""
+"""Работа с постоянным хранилищем SQLite и согласованностью данных."""
 
 import sqlite3
 import tempfile

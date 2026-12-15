@@ -1,5 +1,5 @@
 
-"""Tests de l'annulation des tâches du TP3."""
+"""Управление временем выполнения и остановкой операций."""
 
 import threading
 import unittest
@@ -100,7 +100,7 @@ class TestCancellation(unittest.TestCase):
 
                 self.assertTrue(executor.cancel("job-2"))
 
-                # La place libérée peut être réutilisée.
+                # Пояснение к реализации компонента.
                 third = executor.submit(
                     make_job(3), lambda: 3
                 )

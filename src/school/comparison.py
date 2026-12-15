@@ -15,7 +15,7 @@ def compare_methods(
     code_a: str,
     code_b: str,
 ) -> MethodComparison:
-    """Comparer deux programmes avec Token et AST."""
+    """Сравнение программ с использованием признаков кода."""
 
     token_score = compare_python_code(code_a, code_b)
     ast_score = compare_ast_code(code_a, code_b)
